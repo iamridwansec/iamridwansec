@@ -3102,3 +3102,30 @@ html {
 }
 
 /* ===== END RESEARCH JOURNAL ADDITIONAL ENTRIES ===== */
+
+
+/* ===== CONSISTENT LINK ARROWS ===== */
+
+.link-arrow {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  color: var(--accent);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.exhibit-caption a:hover .link-arrow,
+.writing-read-link:hover .link-arrow {
+  color: var(--text);
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-arrow {
+    transition: none;
+  }
+}
+
+/* ===== END CONSISTENT LINK ARROWS ===== */
