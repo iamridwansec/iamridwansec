@@ -1,0 +1,640 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const milestones = [
+  {
+    number: '01',
+    phase: 'TECHNICAL FOUNDATIONS',
+    title: 'Understanding how systems work.',
+    description:
+      'My technical foundation developed through IT support, troubleshooting and networking experience. Working with computers and connected systems helped build an appreciation for the infrastructure behind everyday technology.',
+    details: ['IT Support', 'System Troubleshooting', 'Network Fundamentals'],
+    state: 'FOUNDATION',
+  },
+  {
+    number: '02',
+    phase: 'SECURITY FOUNDATIONS',
+    title: 'Looking at systems differently.',
+    description:
+      'Cybersecurity training introduced a more investigative perspective: understanding threats, recognising weaknesses and thinking about how systems can fail. Cloud and networking studies expanded that foundation.',
+    details: ['Boycode Africa', 'Cisco Networking', 'AWS Cloud Fundamentals'],
+    state: 'DEVELOPMENT',
+  },
+  {
+    number: '03',
+    phase: 'PRACTICAL EXPLORATION',
+    title: 'Learning by getting hands-on.',
+    description:
+      'I began spending more time in Linux environments, security tools and practical exercises. Working through challenges and experimenting in labs helped connect theoretical knowledge with observable system behaviour.',
+    details: ['Kali Linux', 'OverTheWire Bandit', 'Nmap', 'Wireshark', 'GVM'],
+    state: 'PRACTICE',
+  },
+  {
+    number: '04',
+    phase: 'SECURITY INVESTIGATION',
+    title: 'Moving beyond discovery.',
+    description:
+      'My focus increasingly shifted toward understanding application behaviour, examining security assumptions and investigating potential weaknesses. The emphasis is on evidence, validation and distinguishing observations from confirmed findings.',
+    details: ['Application Security', 'Web Testing', 'Vulnerability Analysis', 'Documentation'],
+    state: 'INVESTIGATION',
+  },
+  {
+    number: '05',
+    phase: 'INDEPENDENT DEVELOPMENT',
+    title: 'Turning ideas into working systems.',
+    description:
+      'Building Zyntra became an opportunity to bring security assessment and research workflows into a structured Python project. It is an ongoing effort shaped by modular design, practical testing and continuous improvement.',
+    details: ['Python', 'Zyntra', 'Assessment Workflows', 'Research Documentation'],
+    state: 'IN DEVELOPMENT',
+  },
+  {
+    number: '06',
+    phase: 'CONTINUOUS LEARNING',
+    title: 'There is always more beneath the surface.',
+    description:
+      'My learning continues through Cisco Networking Academy Ethical Hacker coursework, independent labs and deeper exploration of application security, network security and security assessment.',
+    details: ['Cisco Ethical Hacker', 'Web Security', 'Security Labs', 'Independent Research'],
+    state: 'ONGOING',
+  },
+];
+---
+
+<SiteLayout
+  title="Journey — Ridwan Popoola | iamridwansec"
+  description="The technical development, practical learning and independent security research journey of Ridwan Popoola."
+>
+  <section class="journey-page">
+    <div class="container">
+      <div class="journey-index">
+        <span>~/journey</span>
+        <span>FOUNDATIONS / EXPLORATION / DEVELOPMENT</span>
+      </div>
+
+      <header class="journey-hero">
+        <p class="section-kicker">An evolving process</p>
+        <h1>
+          Every layer<br />
+          <span>leads deeper.</span>
+        </h1>
+        <p class="journey-lead">
+          A record of how curiosity became practical exploration,
+          how exploration became investigation, and how learning
+          continues to shape the work I build.
+        </p>
+
+        <div class="journey-hero-bottom">
+          <span class="journey-coordinate">DEVELOPMENT LOG / 001—006</span>
+          <span class="journey-live"><i></i> STILL IN PROGRESS</span>
+        </div>
+      </header>
+
+      <div class="journey-divider"></div>
+
+      <section class="journey-timeline" aria-label="Technical development timeline">
+        <div class="timeline-heading">
+          <div>
+            <p class="section-kicker">THE PROGRESSION</p>
+            <h2>Built through<br /><span>experience and inquiry.</span></h2>
+          </div>
+          <p>
+            Not a fixed destination. Each stage adds context to the
+            next, while leaving room to question and learn more.
+          </p>
+        </div>
+
+        <div class="timeline-track">
+          <div class="timeline-rail" aria-hidden="true">
+            <span class="timeline-rail-progress"></span>
+          </div>
+
+          {milestones.map((item, index) => (
+            <article class:list={['timeline-entry', index % 2 === 1 && 'timeline-entry-alt']}>
+              <div class="timeline-marker">
+                <span>{item.number}</span>
+              </div>
+
+              <div class="timeline-content">
+                <div class="timeline-meta">
+                  <span>{item.phase}</span>
+                  <span class="timeline-state">{item.state}</span>
+                </div>
+
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+
+                <div class="timeline-tags">
+                  {item.details.map((detail) => (
+                    <span>{detail}</span>
+                  ))}
+                </div>
+
+                <div class="timeline-entry-foot">
+                  <span>IAMRIDWANSEC / DEVELOPMENT LOG</span>
+                  <span>STAGE {item.number}</span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <div class="journey-divider"></div>
+
+      <section class="journey-principle">
+        <div class="journey-principle-label">
+          <span>07 / THE PRINCIPLE</span>
+          <span>WHAT GUIDES THE WORK</span>
+        </div>
+
+        <div>
+          <p class="section-kicker">Beyond the milestone</p>
+          <h2>
+            Progress is not just<br />
+            <span>what you know.</span>
+          </h2>
+          <p class="principle-copy">
+            It is how deeply you understand it, how carefully you
+            investigate it and how responsibly you apply what you learn.
+          </p>
+          <p class="principle-quote">
+            Look closer. Question deeper. Understand beyond the surface.
+          </p>
+        </div>
+      </section>
+
+      <div class="journey-divider"></div>
+
+      <section class="journey-next">
+        <p class="section-kicker">THE WORK CONTINUES</p>
+        <h2>Still learning.<br /><span>Still investigating.</span></h2>
+        <p>
+          The next milestone is not simply another item on a timeline.
+          It is another opportunity to understand a system more deeply.
+        </p>
+        <div class="journey-next-links">
+          <a href="/research">Explore research <span>↗</span></a>
+          <a href="/projects">Explore projects <span>↗</span></a>
+        </div>
+      </section>
+
+      <div class="journey-footnote">
+        <span>IAMRIDWANSEC / JOURNEY</span>
+        <span>NO FINAL STATE / CONTINUOUS DEVELOPMENT</span>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .journey-page {
+    position: relative;
+    overflow: hidden;
+    padding: 11rem 0 5rem;
+    background:
+      radial-gradient(ellipse at 78% 12%, rgba(62,119,79,.11), transparent 34%),
+      var(--background);
+  }
+
+  .journey-index,
+  .journey-coordinate,
+  .journey-live,
+  .timeline-meta,
+  .timeline-entry-foot,
+  .journey-principle-label,
+  .journey-footnote {
+    font-family: var(--mono);
+    font-size: .62rem;
+    letter-spacing: .12em;
+  }
+
+  .journey-index {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--accent);
+  }
+
+  .journey-hero {
+    max-width: 1050px;
+    padding: 7rem 0 5rem;
+  }
+
+  .journey-hero .section-kicker,
+  .journey-principle .section-kicker {
+    margin-bottom: 2rem;
+  }
+
+  .journey-hero h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(4rem, 9vw, 8rem);
+    line-height: .94;
+    letter-spacing: -.085em;
+    font-weight: 600;
+  }
+
+  .journey-hero h1 span,
+  .timeline-heading h2 span,
+  .journey-principle h2 span,
+  .journey-next h2 span {
+    color: var(--muted);
+  }
+
+  .journey-lead {
+    max-width: 650px;
+    margin: 2.5rem 0 0;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.9;
+  }
+
+  .journey-hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .journey-coordinate {
+    color: var(--subtle);
+  }
+
+  .journey-live {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: var(--accent);
+  }
+
+  .journey-live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(111,190,125,.6);
+    animation: journey-pulse 2s ease-in-out infinite;
+  }
+
+  .journey-divider {
+    height: 1px;
+    background: var(--border);
+  }
+
+  .journey-timeline {
+    padding: 6rem 0;
+  }
+
+  .timeline-heading {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: end;
+    gap: 3rem;
+    margin-bottom: 5rem;
+  }
+
+  .timeline-heading h2,
+  .journey-principle h2,
+  .journey-next h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 5.5vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -.075em;
+    font-weight: 600;
+  }
+
+  .timeline-heading > p {
+    max-width: 420px;
+    margin: 0 0 .4rem;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .timeline-track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem 0;
+  }
+
+  .timeline-rail {
+    position: absolute;
+    top: 2rem;
+    bottom: 2rem;
+    left: 26px;
+    width: 1px;
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .timeline-rail-progress {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent), rgba(111,190,125,.08));
+    transform-origin: top;
+    animation: timeline-flow 8s ease-in-out infinite alternate;
+  }
+
+  .timeline-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    animation: timeline-reveal .8s both;
+  }
+
+  .timeline-entry:nth-child(2) { animation-delay: .08s; }
+  .timeline-entry:nth-child(3) { animation-delay: .16s; }
+  .timeline-entry:nth-child(4) { animation-delay: .24s; }
+  .timeline-entry:nth-child(5) { animation-delay: .32s; }
+  .timeline-entry:nth-child(6) { animation-delay: .4s; }
+  .timeline-entry:nth-child(7) { animation-delay: .48s; }
+
+  .timeline-marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 53px;
+    height: 53px;
+    place-items: center;
+    border: 1px solid rgba(111,190,125,.35);
+    border-radius: 50%;
+    background: var(--background);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: .72rem;
+    transition: background .3s ease, box-shadow .3s ease, transform .3s ease;
+  }
+
+  .timeline-entry:hover .timeline-marker {
+    transform: scale(1.07);
+    background: rgba(111,190,125,.09);
+    box-shadow: 0 0 25px rgba(111,190,125,.1);
+  }
+
+  .timeline-content {
+    min-width: 0;
+    padding: .3rem 0 2.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .8rem;
+    color: var(--accent);
+  }
+
+  .timeline-state {
+    color: var(--subtle);
+  }
+
+  .timeline-content h3 {
+    margin: 1.3rem 0 1rem;
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 3.6vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -.06em;
+    font-weight: 550;
+  }
+
+  .timeline-content > p {
+    max-width: 740px;
+    margin: 0;
+    color: var(--muted);
+    font-size: .94rem;
+    line-height: 1.9;
+  }
+
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    margin-top: 1.7rem;
+  }
+
+  .timeline-tags span {
+    padding: .5rem .7rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .62rem;
+    transition: border-color .25s ease, color .25s ease;
+  }
+
+  .timeline-tags span:hover {
+    border-color: rgba(111,190,125,.5);
+    color: var(--accent);
+  }
+
+  .timeline-entry-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    color: var(--subtle);
+    font-size: .55rem;
+  }
+
+  .journey-principle {
+    display: grid;
+    grid-template-columns: minmax(150px, .55fr) 1.45fr;
+    gap: clamp(2rem, 7vw, 7rem);
+    padding: 6rem 0;
+  }
+
+  .journey-principle-label {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    color: var(--accent);
+  }
+
+  .journey-principle-label span:last-child {
+    color: var(--subtle);
+  }
+
+  .principle-copy {
+    max-width: 620px;
+    margin: 2rem 0 0;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .principle-quote {
+    max-width: 680px;
+    margin: 3rem 0 0;
+    padding: 1.3rem 0 1.3rem 1.5rem;
+    border-left: 1px solid var(--accent);
+    color: var(--foreground);
+    font-family: var(--display);
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    letter-spacing: -.035em;
+  }
+
+  .journey-next {
+    padding: 6rem 0 5rem;
+  }
+
+  .journey-next .section-kicker {
+    margin-bottom: 2rem;
+  }
+
+  .journey-next > p:not(.section-kicker) {
+    max-width: 600px;
+    margin: 2rem 0;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .journey-next-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .journey-next-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.3rem;
+    padding: .9rem 0;
+    border-bottom: 1px solid var(--accent);
+    color: var(--foreground);
+    text-decoration: none;
+    font-size: .9rem;
+    transition: gap .25s ease, color .25s ease;
+  }
+
+  .journey-next-links a:hover {
+    gap: 1.8rem;
+    color: var(--accent);
+  }
+
+  .journey-next-links a span {
+    color: var(--accent);
+  }
+
+  .journey-footnote {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--subtle);
+    font-size: .56rem;
+  }
+
+  @keyframes journey-pulse {
+    0%, 100% { opacity: .5; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes timeline-flow {
+    from { transform: scaleY(.35); }
+    to { transform: scaleY(1); }
+  }
+
+  @keyframes timeline-reveal {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 760px) {
+    .journey-page {
+      padding-top: 9rem;
+    }
+
+    .journey-index {
+      flex-direction: column;
+      gap: .7rem;
+    }
+
+    .journey-hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .timeline-heading {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .journey-timeline,
+    .journey-principle,
+    .journey-next {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .journey-principle {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .journey-principle-label {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    .timeline-entry {
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 1.1rem;
+    }
+
+    .timeline-rail {
+      left: 20px;
+    }
+
+    .timeline-marker {
+      width: 41px;
+      height: 41px;
+      font-size: .64rem;
+    }
+
+    .timeline-content {
+      padding-bottom: 2rem;
+    }
+
+    .timeline-content h3 {
+      font-size: clamp(1.6rem, 6vw, 2.3rem);
+    }
+
+    .timeline-meta,
+    .timeline-entry-foot {
+      font-size: .52rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .journey-hero h1 {
+      font-size: clamp(3.5rem, 16vw, 5rem);
+    }
+
+    .timeline-tags span {
+      font-size: .56rem;
+    }
+
+    .timeline-entry-foot {
+      flex-direction: column;
+      gap: .5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .journey-page *,
+    .journey-page *::before,
+    .journey-page *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>

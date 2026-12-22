@@ -1,0 +1,728 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const credentials = [
+  {
+    number: '01',
+    name: 'AWS Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    type: 'CLOUD COMPUTING',
+    classification: 'CERTIFICATE',
+    reference: 'AWS / CLOUD',
+    description:
+      'Foundational understanding of cloud concepts, AWS services, security principles and the shared responsibility model.',
+  },
+  {
+    number: '02',
+    name: 'Networking Basics',
+    issuer: 'Cisco Networking Academy',
+    type: 'NETWORKING',
+    classification: 'COURSE CERTIFICATE',
+    reference: 'CISCO / NETWORKING',
+    description:
+      'Foundational networking knowledge covering network devices, connectivity, protocols and the principles behind data communication.',
+  },
+  {
+    number: '03',
+    name: 'Cybersecurity',
+    issuer: 'Boycode Africa',
+    type: 'CYBERSECURITY',
+    classification: 'TRAINING CERTIFICATE',
+    reference: 'BOYCODE / SECURITY',
+    description:
+      'Cybersecurity training and practical learning that contributed to the development of my security knowledge and technical foundation.',
+  },
+];
+---
+
+<SiteLayout
+  title="Certifications — Ridwan Popoola | iamridwansec"
+  description="Professional certificates, technical training and ongoing cybersecurity learning by Ridwan Popoola."
+>
+  <section class="credentials-page">
+    <div class="container">
+      <div class="credentials-index">
+        <span>~/certifications</span>
+        <span>LEARNING / CREDENTIALS / DEVELOPMENT</span>
+      </div>
+
+      <header class="credentials-hero">
+        <p class="section-kicker">Knowledge, put into practice</p>
+        <h1>
+          Learning leaves<br />
+          <span>a trace.</span>
+        </h1>
+        <p class="credentials-lead">
+          A record of completed learning, technical foundations and
+          the knowledge I'm continuing to build across cybersecurity
+          and information technology.
+        </p>
+
+        <div class="credentials-overview">
+          <div>
+            <span class="overview-value">03</span>
+            <span class="overview-label">RECORDED CREDENTIALS</span>
+          </div>
+          <div>
+            <span class="overview-value">01</span>
+            <span class="overview-label">CURRENTLY IN PROGRESS</span>
+          </div>
+          <div class="overview-status">
+            <span class="status-light"></span>
+            <span class="overview-label">CONTINUOUS LEARNING</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="credentials-divider"></div>
+
+      <section class="credential-section">
+        <div class="credential-section-heading">
+          <div class="credential-side-label">
+            <span>01 / COMPLETED LEARNING</span>
+            <span>FOUNDATIONS</span>
+          </div>
+          <div>
+            <h2>Knowledge built<br /><span>one layer at a time.</span></h2>
+            <p>
+              Completed credentials representing different parts of my
+              technical foundation.
+            </p>
+          </div>
+        </div>
+
+        <div class="credential-list">
+          {credentials.map((credential) => (
+            <article class="credential-entry">
+              <div class="credential-number">{credential.number}</div>
+
+              <div class="credential-main">
+                <div class="credential-meta">
+                  <span>{credential.type}</span>
+                  <span class="credential-state">
+                    <i></i> COMPLETED
+                  </span>
+                </div>
+
+                <h3>{credential.name}</h3>
+                <p class="credential-issuer">{credential.issuer}</p>
+                <p class="credential-description">{credential.description}</p>
+
+                <div class="credential-bottom">
+                  <span>{credential.classification}</span>
+                  <span>{credential.reference}</span>
+                </div>
+              </div>
+
+              <div class="credential-signal" aria-hidden="true">
+                <div class="signal-ring">
+                  <span>✓</span>
+                </div>
+                <span class="signal-caption">RECORDED</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <div class="credentials-divider"></div>
+
+      <section class="learning-section">
+        <div class="credential-side-label">
+          <span>02 / CURRENT DEVELOPMENT</span>
+          <span>IN PROGRESS</span>
+        </div>
+
+        <div class="learning-content">
+          <div class="learning-heading">
+            <p class="section-kicker">The next layer</p>
+            <span class="learning-indicator"><i></i> ACTIVE LEARNING</span>
+          </div>
+
+          <h2>Ethical Hacking</h2>
+          <p class="learning-provider">Cisco Networking Academy</p>
+          <p class="learning-description">
+            An ongoing course exploring ethical hacking methodology,
+            security assessment, reconnaissance, vulnerabilities and
+            the tools used to investigate security weaknesses.
+          </p>
+
+          <div class="learning-track">
+            <div class="learning-track-line">
+              <span></span>
+            </div>
+            <div class="learning-track-labels">
+              <span>COURSEWORK</span>
+              <span>IN PROGRESS</span>
+            </div>
+          </div>
+
+          <p class="learning-note">
+            This course is still underway. It is listed as ongoing learning,
+            not as a completed certification.
+          </p>
+        </div>
+      </section>
+
+      <div class="credentials-divider"></div>
+
+      <section class="credentials-outro">
+        <p class="section-kicker">03 / BEYOND THE CERTIFICATE</p>
+        <h2>
+          Credentials establish<br />
+          <span>a foundation. Practice builds understanding.</span>
+        </h2>
+        <p>
+          I continue to develop through independent research, hands-on
+          labs, technical experimentation and projects that turn
+          knowledge into practical experience.
+        </p>
+        <a href="/labs" class="credentials-link">
+          Explore my labs <span>↗</span>
+        </a>
+      </section>
+
+      <div class="credentials-footnote">
+        <span>IAMRIDWANSEC / CREDENTIAL ARCHIVE</span>
+        <span>LEARN · APPLY · INVESTIGATE</span>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .credentials-page {
+    position: relative;
+    overflow: hidden;
+    padding: 11rem 0 5rem;
+    background:
+      radial-gradient(ellipse at 82% 12%, rgba(62,119,79,.11), transparent 34%),
+      var(--background);
+  }
+
+  .credentials-index,
+  .credential-side-label,
+  .credentials-footnote {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: .64rem;
+    letter-spacing: .13em;
+  }
+
+  .credentials-hero {
+    max-width: 1050px;
+    padding: 7rem 0 5rem;
+  }
+
+  .credentials-hero .section-kicker {
+    margin-bottom: 2rem;
+  }
+
+  .credentials-hero h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(4rem, 9vw, 8rem);
+    line-height: .94;
+    letter-spacing: -.085em;
+    font-weight: 600;
+  }
+
+  .credentials-hero h1 span,
+  .credential-section-heading h2 span,
+  .credentials-outro h2 span {
+    color: var(--muted);
+  }
+
+  .credentials-lead {
+    max-width: 620px;
+    margin: 2.5rem 0 0;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.9;
+  }
+
+  .credentials-overview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .credentials-overview > div {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+
+  .overview-value {
+    font-family: var(--mono);
+    font-size: 1.8rem;
+    color: var(--foreground);
+    letter-spacing: -.06em;
+  }
+
+  .overview-label,
+  .signal-caption {
+    color: var(--subtle);
+    font-family: var(--mono);
+    font-size: .58rem;
+    letter-spacing: .12em;
+  }
+
+  .overview-status {
+    flex-direction: row !important;
+    align-items: center;
+    gap: .7rem !important;
+  }
+
+  .status-light,
+  .credential-state i,
+  .learning-indicator i {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(111,190,125,.55);
+    animation: credential-pulse 2.5s ease-in-out infinite;
+  }
+
+  .credentials-divider {
+    height: 1px;
+    background: var(--border);
+  }
+
+  .credential-section {
+    padding: 6rem 0;
+  }
+
+  .credential-section-heading {
+    display: grid;
+    grid-template-columns: minmax(150px, .55fr) 1.45fr;
+    gap: clamp(2rem, 7vw, 7rem);
+    margin-bottom: 3.5rem;
+  }
+
+  .credential-side-label {
+    align-self: start;
+    flex-direction: column;
+    gap: .65rem;
+  }
+
+  .credential-side-label span:last-child {
+    color: var(--subtle);
+  }
+
+  .credential-section-heading h2,
+  .credentials-outro h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    line-height: 1.04;
+    letter-spacing: -.07em;
+    font-weight: 600;
+  }
+
+  .credential-section-heading > div:last-child > p {
+    max-width: 490px;
+    margin: 1.5rem 0 0;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .credential-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .credential-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) 110px;
+    gap: 1.5rem;
+    padding: 2.5rem 1rem 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: background .35s ease, padding .35s ease;
+    animation: credential-enter .7s both;
+  }
+
+  .credential-entry:nth-child(2) { animation-delay: .12s; }
+  .credential-entry:nth-child(3) { animation-delay: .24s; }
+
+  .credential-entry:hover {
+    padding-left: 1rem;
+    background: rgba(111,190,125,.035);
+  }
+
+  .credential-number {
+    padding-top: .15rem;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: .75rem;
+  }
+
+  .credential-main {
+    min-width: 0;
+  }
+
+  .credential-meta,
+  .credential-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .7rem 1rem;
+    font-family: var(--mono);
+    font-size: .59rem;
+    letter-spacing: .11em;
+  }
+
+  .credential-meta {
+    color: var(--subtle);
+  }
+
+  .credential-state {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--accent);
+  }
+
+  .credential-state i {
+    width: 6px;
+    height: 6px;
+    flex-basis: 6px;
+    animation: none;
+  }
+
+  .credential-main h3 {
+    margin: 1.2rem 0 .4rem;
+    font-family: var(--display);
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    letter-spacing: -.055em;
+    font-weight: 550;
+  }
+
+  .credential-issuer {
+    margin: 0;
+    color: var(--muted);
+    font-size: .92rem;
+  }
+
+  .credential-description {
+    max-width: 650px;
+    margin: 1.2rem 0 1.8rem;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.85;
+  }
+
+  .credential-bottom {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--subtle);
+  }
+
+  .credential-signal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .8rem;
+    color: var(--accent);
+  }
+
+  .signal-ring {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border: 1px solid rgba(111,190,125,.35);
+    border-radius: 50%;
+    box-shadow: inset 0 0 20px rgba(111,190,125,.05);
+    animation: signal-breathe 3s ease-in-out infinite;
+  }
+
+  .signal-ring span {
+    font-family: var(--mono);
+    font-size: 1.1rem;
+  }
+
+  .learning-section {
+    display: grid;
+    grid-template-columns: minmax(150px, .55fr) 1.45fr;
+    gap: clamp(2rem, 7vw, 7rem);
+    padding: 6rem 0;
+  }
+
+  .learning-content {
+    position: relative;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--border);
+    background:
+      linear-gradient(135deg, rgba(111,190,125,.055), transparent 55%),
+      rgba(255,255,255,.012);
+  }
+
+  .learning-content::before,
+  .learning-content::after {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    content: '';
+    border-color: var(--accent);
+    opacity: .65;
+  }
+
+  .learning-content::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid;
+    border-left: 1px solid;
+  }
+
+  .learning-content::after {
+    right: -1px;
+    bottom: -1px;
+    border-right: 1px solid;
+    border-bottom: 1px solid;
+  }
+
+  .learning-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .learning-heading .section-kicker {
+    margin: 0;
+  }
+
+  .learning-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: .58rem;
+    letter-spacing: .1em;
+  }
+
+  .learning-indicator i {
+    width: 6px;
+    height: 6px;
+    flex-basis: 6px;
+  }
+
+  .learning-content h2 {
+    margin: 3rem 0 .4rem;
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    letter-spacing: -.065em;
+  }
+
+  .learning-provider {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .learning-description {
+    max-width: 610px;
+    margin: 1.5rem 0 2.5rem;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .learning-track-line {
+    height: 2px;
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .learning-track-line span {
+    display: block;
+    width: 68%;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left;
+    animation: learning-scan 4s ease-in-out infinite alternate;
+  }
+
+  .learning-track-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: .8rem;
+    color: var(--subtle);
+    font-family: var(--mono);
+    font-size: .58rem;
+    letter-spacing: .1em;
+  }
+
+  .learning-note {
+    margin: 2rem 0 0;
+    color: var(--subtle);
+    font-size: .78rem;
+    line-height: 1.7;
+  }
+
+  .credentials-outro {
+    padding: 6rem 0 5rem;
+  }
+
+  .credentials-outro .section-kicker {
+    margin-bottom: 2rem;
+  }
+
+  .credentials-outro h2 {
+    max-width: 950px;
+  }
+
+  .credentials-outro > p:not(.section-kicker) {
+    max-width: 620px;
+    margin: 2rem 0;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .credentials-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: .9rem 0;
+    border-bottom: 1px solid var(--accent);
+    color: var(--foreground);
+    text-decoration: none;
+    font-size: .9rem;
+    transition: gap .25s ease, color .25s ease;
+  }
+
+  .credentials-link:hover {
+    gap: 2rem;
+    color: var(--accent);
+  }
+
+  .credentials-link span {
+    color: var(--accent);
+  }
+
+  .credentials-footnote {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--subtle);
+    font-size: .56rem;
+  }
+
+  @keyframes credential-enter {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes credential-pulse {
+    0%, 100% { opacity: .55; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes signal-breathe {
+    0%, 100% { box-shadow: inset 0 0 12px rgba(111,190,125,.035), 0 0 0 rgba(111,190,125,0); }
+    50% { box-shadow: inset 0 0 22px rgba(111,190,125,.12), 0 0 16px rgba(111,190,125,.08); }
+  }
+
+  @keyframes learning-scan {
+    from { transform: scaleX(.72); }
+    to { transform: scaleX(1); }
+  }
+
+  @media (max-width: 760px) {
+    .credentials-page {
+      padding-top: 9rem;
+    }
+
+    .credentials-index {
+      flex-direction: column;
+      gap: .7rem;
+    }
+
+    .credentials-hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .credentials-overview {
+      gap: 1.8rem 2.5rem;
+    }
+
+    .credential-section-heading,
+    .learning-section {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .credential-section-heading,
+    .learning-section,
+    .credential-section,
+    .credentials-outro {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .credential-side-label {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    .credential-entry {
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: .8rem;
+      padding: 2rem 0;
+    }
+
+    .credential-signal {
+      display: none;
+    }
+
+    .credential-entry:hover {
+      padding-left: .5rem;
+    }
+
+    .credential-meta,
+    .credential-bottom {
+      font-size: .53rem;
+    }
+
+    .credentials-footnote {
+      flex-direction: column;
+      gap: .7rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .credentials-hero h1 {
+      font-size: clamp(3.5rem, 16vw, 5rem);
+    }
+
+    .credential-main h3 {
+      font-size: 1.65rem;
+    }
+
+    .learning-content {
+      padding: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .credentials-page *,
+    .credentials-page *::before,
+    .credentials-page *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>

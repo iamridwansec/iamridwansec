@@ -22,3 +22,16 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# local backups and editor files
+backups/
+*.before-*
+.vscode/
+
+# style backups
+*.bak
+*.pre-*
+
+# style backups
+*.bak
+*.pre-*

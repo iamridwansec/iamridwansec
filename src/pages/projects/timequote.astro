@@ -1,0 +1,722 @@
+---
+import '../../styles/global.css';
+import SiteFooter from '../../components/SiteFooter.astro';
+import FloatingCV from '../../components/FloatingCV.astro';
+
+const features = [
+  ['01', 'Random quotes', 'Display a randomly selected quote from the default time-themed collection.'],
+  ['02', 'Category search', 'Search across technology, cybersecurity, Linux, learning, debugging, discipline, failure, curiosity and philosophy.'],
+  ['03', 'Text matching', 'Find quotes by matching words or phrases in their content, without case sensitivity.'],
+  ['04', 'Dynamic formatting', 'Wrap longer quotes without breaking words and adjust the display width to the content.'],
+  ['05', 'Command installation', 'Install the executable into /usr/local/bin so it can be launched from any directory.'],
+  ['06', 'Error handling', 'Handle missing search terms, unmatched queries and unsupported command-line options.'],
+  ['07', 'Uninstallation', 'Remove the installed executable from /usr/local/bin using the included uninstaller.'],
+];
+
+const concepts = [
+  'Bash arrays',
+  'Variables',
+  'Functions',
+  'Loops',
+  'Conditionals',
+  'String manipulation',
+  'Random selection',
+  'Command-line arguments',
+  'Exit statuses',
+  'File permissions',
+  'Installation and uninstallation scripts',
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0d0a" />
+    <meta name="description" content="TimeQuote is an original Bash-based Linux command-line application for displaying, searching and managing time-themed quotes, developed by iamridwansec." />
+    <title>TimeQuote — Bash & Linux Project | iamridwansec</title>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="navigation container" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <span class="brand-mark">i.</span>
+          <span>iamridwansec</span>
+        </a>
+        <div class="nav-links">
+          <a href="/#about">About</a>
+          <a href="/#research">Research</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="time-hero">
+        <div class="container">
+          <div class="time-breadcrumb">
+            <a href="/#projects">Projects</a>
+            <span>/</span>
+            <span>TimeQuote</span>
+          </div>
+
+          <div class="time-label">
+            <span class="time-dot"></span>
+            A SMALL LINUX PROJECT
+            <span class="time-divider"></span>
+            BUILT WITH BASH
+          </div>
+
+          <p class="time-overline">02 / COMMAND-LINE APPLICATION</p>
+          <h1>Time<span>Quote</span><i>.</i></h1>
+
+          <p class="time-intro">
+            A little perspective, one command at a time.
+          </p>
+
+          <div class="quote-feature">
+            <span class="quote-mark">“</span>
+            <blockquote>
+              The terminal does not hide complexity. It teaches you to understand it.
+            </blockquote>
+            <span class="quote-author">— iamridwansec</span>
+            <span class="quote-index">A THOUGHT FROM THE COLLECTION / 001</span>
+          </div>
+
+          <p class="time-description">
+            TimeQuote is a Bash-based Linux command-line application for
+            displaying, searching and exploring original time-themed quotes.
+            It combines a simple terminal interface with category-based
+            discovery and dynamically formatted output.
+          </p>
+
+          <div class="time-actions">
+            <a class="time-primary" href="https://github.com/iamridwansec/timequote" target="_blank" rel="noopener noreferrer">
+              View source on GitHub <span>↗</span>
+            </a>
+            <a class="time-secondary" href="#how-it-works">See how it works ↓</a>
+          </div>
+
+          <div class="time-meta">
+            <div><span>LANGUAGE</span><strong>Bash</strong></div>
+            <div><span>ENVIRONMENT</span><strong>Linux / Unix-like</strong></div>
+            <div><span>INTERFACE</span><strong>Command line</strong></div>
+            <div><span>LICENSE</span><strong>MIT</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="time-section" id="how-it-works">
+        <div class="container">
+          <div class="time-section-index"><span>01</span><i></i> THE EXPERIENCE</div>
+
+          <div class="time-section-heading">
+            <p class="time-kicker">A terminal with a little character</p>
+            <h2>Simple commands.<br /><span>Thoughtful output.</span></h2>
+            <p>
+              No complicated interface. Run the command, discover a quote,
+              or search the collection for a thought that matches a particular theme.
+            </p>
+          </div>
+
+          <div class="terminal-window">
+            <div class="terminal-top">
+              <div class="terminal-lights"><i></i><i></i><i></i></div>
+              <span>timequote — bash</span>
+              <span class="terminal-mode">EXAMPLE SESSION</span>
+            </div>
+
+            <div class="terminal-body">
+              <p class="terminal-comment"># Search the collection by category</p>
+              <p class="terminal-command"><span>$</span> timequote --search cybersecurity</p>
+              <div class="terminal-output">
+                <div class="terminal-rule"></div>
+                <p>Security begins with questioning what everyone else accepts.</p>
+                <p class="terminal-signature">~ iamridwansec</p>
+                <div class="terminal-rule"></div>
+              </div>
+              <p class="terminal-comment terminal-footnote"># One randomly selected matching quote</p>
+              <p class="terminal-cursor"><span>$</span> <i></i></p>
+            </div>
+          </div>
+          <p class="terminal-caption">Illustrative session. Search results are selected randomly from matching quotes.</p>
+        </div>
+      </section>
+
+      <section class="time-section categories-section">
+        <div class="container">
+          <div class="time-section-index"><span>02</span><i></i> THE COLLECTION</div>
+
+          <div class="time-section-heading">
+            <p class="time-kicker">More than one subject</p>
+            <h2>Different themes.<br /><span>Different perspectives.</span></h2>
+            <p>
+              The searchable collection brings together ideas from technology,
+              security, learning and everyday discipline.
+            </p>
+          </div>
+
+          <div class="category-grid">
+            {['Technology', 'Cybersecurity', 'Linux', 'Learning', 'Debugging', 'Discipline', 'Failure', 'Curiosity', 'Philosophy'].map((category, index) => (
+              <div class="category-item">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <strong>{category}</strong>
+                <span class="category-symbol">↗</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="time-section">
+        <div class="container">
+          <div class="time-section-index"><span>03</span><i></i> UNDER THE HOOD</div>
+
+          <div class="time-section-heading">
+            <p class="time-kicker">How it works</p>
+            <h2>Small details make<br /><span>the experience.</span></h2>
+            <p>
+              The application is intentionally lightweight, using native Bash
+              features to manage its quote collections, search and output.
+            </p>
+          </div>
+
+          <div class="feature-list">
+            {features.map((feature) => (
+              <article class="feature-item">
+                <span>{feature[0]}</span>
+                <div>
+                  <h3>{feature[1]}</h3>
+                  <p>{feature[2]}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="time-section build-section">
+        <div class="container">
+          <div class="time-section-index"><span>04</span><i></i> THE LEARNING</div>
+
+          <div class="time-section-heading">
+            <p class="time-kicker">Learning through implementation</p>
+            <h2>Understanding Bash<br /><span>by building with it.</span></h2>
+            <p>
+              TimeQuote also serves as a practical learning project. Each
+              improvement offers an opportunity to understand how the shell
+              handles data, decisions, execution and the Linux environment.
+            </p>
+          </div>
+
+          <div class="concept-grid">
+            {concepts.map((concept, index) => (
+              <div class="concept-item">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                {concept}
+              </div>
+            ))}
+          </div>
+
+          <div class="learning-note">
+            <span class="learning-mark">~</span>
+            <p>
+              The project is developed incrementally, with each improvement
+              strengthening practical understanding of Bash and Linux.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="time-section installation-section">
+        <div class="container">
+          <div class="time-section-index"><span>05</span><i></i> GETTING STARTED</div>
+
+          <div class="time-section-heading">
+            <p class="time-kicker">Run it locally</p>
+            <h2>One installation.<br /><span>Available from your terminal.</span></h2>
+            <p>
+              Clone the repository and use the included installer to make
+              TimeQuote available as a command on your Linux system.
+            </p>
+          </div>
+
+          <div class="install-code">
+            <div><span>01</span><code>git clone https://github.com/iamridwansec/timequote.git</code></div>
+            <div><span>02</span><code>cd timequote</code></div>
+            <div><span>03</span><code>chmod +x install.sh</code></div>
+            <div><span>04</span><code>./install.sh</code></div>
+          </div>
+
+          <p class="install-note">
+            Requires Bash, a Linux or Unix-like environment, sudo and Git.
+          </p>
+        </div>
+      </section>
+
+      <section class="time-closing">
+        <div class="container">
+          <p class="time-kicker">THE PROJECT CONTINUES</p>
+          <h2>Time keeps moving.<br /><span>So does understanding.</span></h2>
+          <p>
+            TimeQuote is an evolving personal project built through curiosity,
+            experimentation and practical Linux development.
+          </p>
+          <div class="time-actions">
+            <a class="time-primary" href="https://github.com/iamridwansec/timequote" target="_blank" rel="noopener noreferrer">
+              Explore TimeQuote on GitHub ↗
+            </a>
+            <a class="time-secondary" href="/#projects">Back to projects ↑</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter variant="time" returnHref="/#projects" />
+    <FloatingCV />
+  </body>
+</html>
+
+<style>
+  :global(body) {
+    background: #0b0d0a;
+  }
+
+  .time-hero {
+    padding: 125px 0 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 78% 25%, rgba(153,128,70,.12), transparent 42%),
+      linear-gradient(180deg, #11130e, #0b0d0a 85%);
+    border-bottom: 1px solid rgba(218,205,165,.13);
+  }
+
+  .time-breadcrumb {
+    display: flex;
+    gap: .8rem;
+    align-items: center;
+    margin-bottom: 4rem;
+    color: #77796b;
+    font: .68rem var(--mono);
+  }
+
+  .time-breadcrumb a { color: #b6b29b; }
+  .time-breadcrumb a:hover { color: #d4b875; }
+
+  .time-label, .time-overline, .time-section-index,
+  .time-kicker, .time-meta > div > span,
+  .quote-index, .terminal-top, .terminal-comment,
+  .terminal-command, .terminal-signature, .terminal-cursor,
+  .category-item > span:first-child, .feature-item > span,
+  .concept-item > span, .install-code > div > span {
+    font-family: var(--mono);
+  }
+
+  .time-label {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    color: #c3ae72;
+    font-size: .63rem;
+    letter-spacing: .1em;
+    margin-bottom: 2rem;
+  }
+
+  .time-dot {
+    width: 7px;
+    height: 7px;
+    background: #c3ae72;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(195,174,114,.5);
+  }
+
+  .time-divider { width: 1px; height: 13px; background: rgba(218,205,165,.25); }
+
+  .time-overline {
+    color: #969584;
+    font-size: .65rem;
+    letter-spacing: .09em;
+  }
+
+  .time-hero h1 {
+    font: 800 clamp(4rem, 10vw, 8.5rem)/1.05 var(--display);
+    letter-spacing: -.09em;
+    margin: .5rem 0 0;
+  }
+
+  .time-hero h1 span { color: #c3ae72; }
+  .time-hero h1 i { color: #8c9875; font-style: normal; }
+
+  .time-intro {
+    color: #d4d0bc;
+    font: 500 clamp(1.15rem, 2.5vw, 1.7rem) var(--display);
+    letter-spacing: -.04em;
+    margin: 1.3rem 0 2.5rem;
+  }
+
+  .quote-feature {
+    position: relative;
+    max-width: 850px;
+    padding: 2.3rem 2.5rem 2rem;
+    border-left: 2px solid #c3ae72;
+    background: linear-gradient(90deg, rgba(195,174,114,.075), transparent);
+  }
+
+  .quote-mark {
+    position: absolute;
+    top: .4rem;
+    left: 1.3rem;
+    color: rgba(195,174,114,.55);
+    font: 4rem Georgia, serif;
+  }
+
+  .quote-feature blockquote {
+    position: relative;
+    margin: 0;
+    color: #e5e0cf;
+    font: 500 clamp(1.25rem, 2.7vw, 2rem)/1.6 var(--display);
+    letter-spacing: -.04em;
+  }
+
+  .quote-author {
+    display: block;
+    color: #c3ae72;
+    text-align: right;
+    font: .75rem var(--mono);
+    margin-top: 1rem;
+  }
+
+  .quote-index {
+    display: block;
+    color: #747465;
+    font-size: .57rem;
+    letter-spacing: .08em;
+    margin-top: 2rem;
+  }
+
+  .time-description {
+    max-width: 700px;
+    color: #aaa99a;
+    font-size: .96rem;
+    line-height: 1.9;
+    margin: 2.5rem 0 0;
+  }
+
+  .time-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.8rem;
+    margin-top: 2rem;
+  }
+
+  .time-primary, .time-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    font-size: .82rem;
+    transition: color .2s ease, gap .2s ease;
+  }
+
+  .time-primary { color: #d1b875; }
+  .time-secondary { color: #999989; }
+  .time-primary:hover, .time-secondary:hover { color: #f0e8d2; gap: 1rem; }
+
+  .time-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 5rem;
+    padding: 1.6rem 0;
+    border-top: 1px solid rgba(218,205,165,.13);
+  }
+
+  .time-meta > div { display: flex; flex-direction: column; gap: .4rem; }
+  .time-meta > div > span { color: #77796b; font-size: .62rem; letter-spacing: .08em; }
+  .time-meta strong { color: #dedac9; font-size: .8rem; font-weight: 500; }
+
+  .time-section { padding: 7rem 0; }
+
+  .time-section-index {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #9b9a88;
+    font-size: .64rem;
+    letter-spacing: .1em;
+    margin-bottom: 4rem;
+  }
+
+  .time-section-index > span { color: #c3ae72; }
+  .time-section-index i { width: 40px; height: 1px; background: #c3ae72; opacity: .55; }
+
+  .time-section-heading { max-width: 780px; margin-left: clamp(0rem, 9vw, 7rem); }
+
+  .time-kicker {
+    color: #c3ae72;
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .time-section-heading h2, .time-closing h2 {
+    color: #e8e5d9;
+    font: 700 clamp(2.2rem, 5vw, 3.8rem)/1.2 var(--display);
+    letter-spacing: -.065em;
+    margin: .9rem 0 1.2rem;
+  }
+
+  .time-section-heading h2 span, .time-closing h2 span { color: #999989; }
+
+  .time-section-heading > p:last-child {
+    max-width: 650px;
+    color: #aaa99a;
+    font-size: .94rem;
+    line-height: 1.9;
+  }
+
+  .terminal-window {
+    max-width: 900px;
+    margin: 4rem auto 0;
+    border: 1px solid rgba(195,174,114,.22);
+    background: #090c09;
+    box-shadow: 0 25px 80px rgba(0,0,0,.2);
+  }
+
+  .terminal-top {
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 1.2rem;
+    border-bottom: 1px solid rgba(195,174,114,.15);
+    color: #aaa99a;
+    font-size: .65rem;
+  }
+
+  .terminal-lights { display: flex; gap: 6px; }
+  .terminal-lights i { width: 7px; height: 7px; border-radius: 50%; background: #6d725b; }
+  .terminal-lights i:first-child { background: #b48c60; }
+  .terminal-mode { color: #77796b; font-size: .55rem; letter-spacing: .08em; }
+
+  .terminal-body {
+    padding: clamp(1.3rem, 4vw, 2.5rem);
+    font-family: var(--mono);
+    font-size: .82rem;
+    line-height: 1.9;
+  }
+
+  .terminal-comment { color: #77796b; font-size: .72rem; }
+  .terminal-command { color: #e1ddcd; overflow-wrap: anywhere; }
+  .terminal-command > span, .terminal-cursor > span { color: #c3ae72; margin-right: .5rem; }
+
+  .terminal-output {
+    max-width: 620px;
+    margin: 2rem 0;
+    color: #e4e0d0;
+  }
+
+  .terminal-output p { margin: .7rem 0; }
+  .terminal-rule { height: 1px; width: min(100%, 570px); background: #85816d; }
+  .terminal-signature { color: #c3ae72; text-align: right; font-size: .72rem; }
+  .terminal-footnote { margin-top: 2rem; }
+  .terminal-cursor { color: #c3ae72; }
+  .terminal-cursor i { display: inline-block; width: 7px; height: 15px; vertical-align: middle; background: #c3ae72; opacity: .8; }
+
+  .terminal-caption {
+    text-align: center;
+    color: #77796b;
+    font-size: .72rem;
+    margin-top: 1rem;
+  }
+
+  .categories-section, .build-section { background: #10120e; }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 2rem;
+    margin: 4rem 0 0 clamp(0rem, 9vw, 7rem);
+    border-top: 1px solid rgba(218,205,165,.14);
+  }
+
+  .category-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.3rem .2rem;
+    border-bottom: 1px solid rgba(218,205,165,.14);
+  }
+
+  .category-item > span:first-child { color: #c3ae72; font-size: .62rem; }
+  .category-item strong { color: #d9d6c8; font-size: .9rem; font-weight: 500; }
+  .category-symbol { margin-left: auto; color: #77796b; font-size: .8rem; }
+
+  .feature-list {
+    max-width: 950px;
+    margin: 4rem auto 0;
+    border-top: 1px solid rgba(218,205,165,.14);
+  }
+
+  .feature-item {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(218,205,165,.14);
+  }
+
+  .feature-item > span { color: #c3ae72; font-size: .65rem; padding-top: .3rem; }
+  .feature-item h3 { color: #e4e0d0; font: 600 1.15rem var(--display); margin: 0 0 .6rem; }
+  .feature-item p { color: #aaa99a; font-size: .87rem; line-height: 1.8; margin: 0; max-width: 680px; }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 4rem 0 0 clamp(0rem, 9vw, 7rem);
+    border-top: 1px solid rgba(218,205,165,.14);
+  }
+
+  .concept-item {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    min-width: 0;
+    padding: 1.2rem .4rem;
+    border-bottom: 1px solid rgba(218,205,165,.14);
+    color: #d9d6c8;
+    font-size: .83rem;
+  }
+
+  .concept-item > span { color: #c3ae72; font-size: .6rem; }
+
+  .learning-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 800px;
+    margin: 3rem 0 0 clamp(0rem, 9vw, 7rem);
+    padding: 1.5rem;
+    border-left: 2px solid #c3ae72;
+    background: rgba(195,174,114,.045);
+  }
+
+  .learning-mark { color: #c3ae72; font: 1.5rem var(--mono); }
+  .learning-note p { color: #aaa99a; font-size: .86rem; line-height: 1.8; margin: 0; }
+
+  .install-code {
+    max-width: 900px;
+    margin: 4rem auto 0;
+    padding: 1.5rem;
+    background: #090c09;
+    border: 1px solid rgba(195,174,114,.2);
+  }
+
+  .install-code > div {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 1rem;
+    padding: .85rem 0;
+    border-bottom: 1px solid rgba(218,205,165,.08);
+  }
+
+  .install-code > div:last-child { border-bottom: 0; }
+  .install-code > div > span { color: #77796b; font-size: .65rem; }
+  .install-code code { color: #d5c28b; font-size: .78rem; overflow-wrap: anywhere; }
+
+  .install-note { color: #77796b; text-align: center; font-size: .72rem; margin-top: 1.2rem; }
+
+  .time-closing {
+    padding: 7rem 0;
+    background:
+      radial-gradient(ellipse at 75% 80%, rgba(153,128,70,.11), transparent 48%),
+      #10120e;
+    border-top: 1px solid rgba(218,205,165,.13);
+  }
+
+  .time-closing h2 {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    margin: 1rem 0;
+  }
+
+  .time-closing > .container > p:not(.time-kicker) {
+    color: #aaa99a;
+    max-width: 650px;
+    line-height: 1.9;
+  }
+
+  .time-footer { border-top: 1px solid rgba(218,205,165,.13); }
+
+  .time-footer > .container {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .time-footer p, .time-footer > .container > a:last-child {
+    color: #77796b;
+    font-size: .75rem;
+  }
+
+  .time-footer > .container > a:last-child:hover { color: #c3ae72; }
+
+  @media (max-width: 760px) {
+    .time-hero { padding-top: 115px; }
+    .time-meta { grid-template-columns: repeat(2, 1fr); }
+    .category-grid { grid-template-columns: repeat(2, 1fr); }
+    .concept-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 520px) {
+    .time-hero { padding-top: 125px; }
+    .time-breadcrumb { margin-bottom: 3rem; }
+    .time-label { font-size: .53rem; gap: .5rem; }
+    .time-hero h1 { font-size: clamp(3.5rem, 17vw, 5.5rem); }
+    .quote-feature { padding: 2rem 1.2rem 1.5rem; }
+    .quote-feature blockquote { font-size: 1.2rem; }
+    .quote-mark { left: .5rem; }
+    .quote-index { font-size: .5rem; }
+    .time-description { font-size: .88rem; }
+    .time-meta { gap: 1.2rem .8rem; }
+    .time-meta strong { font-size: .72rem; }
+    .time-section { padding: 5rem 0; }
+    .time-section-index { margin-bottom: 2.5rem; font-size: .57rem; }
+    .time-section-heading { margin-left: 0; }
+    .time-section-heading h2 { font-size: clamp(2rem, 8vw, 2.8rem); }
+    .time-section-heading > p:last-child { font-size: .88rem; }
+    .terminal-window { margin-top: 3rem; }
+    .terminal-top { padding: 0 .8rem; font-size: .58rem; }
+    .terminal-mode { font-size: .48rem; }
+    .terminal-body { padding: 1.2rem; font-size: .7rem; }
+    .terminal-comment { font-size: .63rem; }
+    .category-grid, .concept-grid { margin-left: 0; gap: 0 1rem; }
+    .category-item { gap: .6rem; }
+    .category-item strong { font-size: .78rem; }
+    .feature-item { grid-template-columns: 35px 1fr; gap: .8rem; }
+    .feature-item h3 { font-size: 1rem; }
+    .feature-item p { font-size: .82rem; }
+    .learning-note { margin-left: 0; padding: 1rem; }
+    .install-code { padding: .8rem; }
+    .install-code > div { grid-template-columns: 25px minmax(0, 1fr); gap: .5rem; }
+    .install-code code { font-size: .65rem; }
+    .time-closing { padding: 5rem 0; }
+    .time-footer > .container {
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .time-primary, .time-secondary { transition: none; }
+  }
+</style>

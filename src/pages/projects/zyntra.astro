@@ -1,0 +1,777 @@
+---
+import '../../styles/global.css';
+import SiteFooter from '../../components/SiteFooter.astro';
+import FloatingCV from '../../components/FloatingCV.astro';
+
+const capabilities = [
+  {
+    number: '01',
+    name: 'Reconnaissance',
+    description: 'Collect domain intelligence through DNS, WHOIS/RDAP, wordlist-based subdomain discovery, infrastructure mapping, IP intelligence, TCP port discovery and web-surface metadata collection.',
+    flag: '-r',
+  },
+  {
+    number: '02',
+    name: 'Enumeration',
+    description: 'Explore web surfaces through crawling, API candidate discovery, virtual-host enumeration and JavaScript source analysis, including endpoint and potential API-key pattern identification.',
+    flag: '-e',
+  },
+  {
+    number: '03',
+    name: 'Web assessment',
+    description: 'Assess security configuration, access-control behaviour, input validation and reflection, and Cross-Origin Resource Sharing (CORS).',
+    flag: '-w',
+  },
+  {
+    number: '04',
+    name: 'Evidence correlation',
+    description: 'Organise collected observations, correlate selected evidence relationships and generate potential findings for further investigation.',
+    flag: 'CORE',
+  },
+  {
+    number: '05',
+    name: 'Reporting & export',
+    description: 'Preserve structured assessment data in JSON, generate HTML reports with sensitive-value redaction and verify export integrity using SHA-256.',
+    flag: 'CORE',
+  },
+];
+
+const engineering = [
+  ['Assessment lifecycle', 'Coordinates assessment creation, execution, state and completion.'],
+  ['Structured observations', 'Stores technical observations in a consistent, categorized structure.'],
+  ['Assessment identity', 'Assigns sequential eight-digit identifiers to assessments.'],
+  ['Evidence integrity', 'Uses SHA-256 hashes to verify exported assessment files.'],
+  ['Configurable storage', 'Supports configurable locations for assessment data and outputs.'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b09" />
+    <meta name="description" content="Zyntra is an independent hybrid Security Assessment &amp; Research Intelligence Platform for authorised security research, investigation, vulnerability validation and evidence management, developed by iamridwansec." />
+    <title>Zyntra — Security Assessment &amp; Research Intelligence Platform | iamridwansec</title>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="navigation container" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <span class="brand-mark">i.</span>
+          <span>iamridwansec</span>
+        </a>
+        <div class="nav-links">
+          <a href="/#about">About</a>
+          <a href="/#research">Research</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="zyntra-hero">
+        <div class="container">
+          <div class="project-breadcrumb">
+            <a href="/#projects">Projects</a>
+            <span>/</span>
+            <span>Zyntra</span>
+          </div>
+
+          <div class="hero-label">
+            <span class="status-dot"></span>
+            INDEPENDENT PROJECT
+            <span class="label-divider"></span>
+            VERSION 0.1.0
+          </div>
+
+          <p class="hero-overline">01 / SECURITY ASSESSMENT &amp; RESEARCH INTELLIGENCE</p>
+          <h1>Zyntra<span>.</span></h1>
+
+          <p class="hero-statement">
+            Discover. Assess. Correlate. Report.
+          </p>
+
+          <p class="hero-description">
+            An independent hybrid Python platform combining structured security
+            assessments with security research workflows. Designed to support
+            authorised reconnaissance, investigation, vulnerability validation,
+            evidence management and reporting.
+          </p>
+
+          <div class="hero-actions">
+            <a class="primary-link" href="https://github.com/iamridwansec/zyntra" target="_blank" rel="noopener noreferrer">
+              Explore source code <span>↗</span>
+            </a>
+            <a class="secondary-link" href="#architecture">Explore architecture <span>↓</span></a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <span class="meta-label">LANGUAGE</span>
+              <span>Python 3.10+</span>
+            </div>
+            <div>
+              <span class="meta-label">INTERFACE</span>
+              <span>Command line</span>
+            </div>
+            <div>
+              <span class="meta-label">PURPOSE</span>
+              <span>Authorized assessments</span>
+            </div>
+            <div>
+              <span class="meta-label">STATUS</span>
+              <span>Public release · evolving</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section idea-section">
+        <div class="container">
+          <div class="section-index">
+            <span>01</span><span class="index-line"></span>
+            <span>THE IDEA</span>
+          </div>
+
+          <div class="section-content">
+            <p class="section-kicker">Why Zyntra exists</p>
+            <h2>Security assessment should be more than a collection of disconnected tools.</h2>
+            <p class="section-copy">
+              Investigating an environment involves moving between discovery,
+              enumeration, testing and documentation. Zyntra was developed
+              around the idea of bringing these activities into a connected
+              assessment workflow, where technical observations can be
+              collected, related and carried into structured reports.
+            </p>
+            <p class="section-copy">
+              The goal is not to replace the judgement of a security
+              practitioner. It is to provide a consistent framework for
+              organizing the investigation and its evidence.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section capabilities-section">
+        <div class="container">
+          <div class="section-index">
+            <span>02</span><span class="index-line"></span>
+            <span>CAPABILITIES</span>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">The assessment workflow</p>
+              <h2>From discovery to documentation.</h2>
+            </div>
+            <p class="section-copy">
+              Each capability contributes to a broader assessment process.
+            </p>
+          </div>
+
+          <div class="capability-list">
+            {capabilities.map((item) => (
+              <article class="capability">
+                <span class="capability-number">{item.number}</span>
+                <div class="capability-body">
+                  <h3>{item.name}</h3>
+                  <p>{item.description}</p>
+                </div>
+                <span class="capability-flag">{item.flag}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section architecture-section" id="architecture">
+        <div class="container">
+          <div class="section-index">
+            <span>03</span><span class="index-line"></span>
+            <span>ARCHITECTURE</span>
+          </div>
+
+          <div class="section-content">
+            <p class="section-kicker">How the pieces connect</p>
+            <h2>A modular framework. One assessment workflow.</h2>
+            <p class="section-copy">
+              Zyntra separates assessment activities into focused modules,
+              while its core components coordinate assessment state,
+              observations, findings and evidence handling.
+            </p>
+          </div>
+
+          <div class="architecture" aria-label="Zyntra architecture diagram">
+            <div class="architecture-entry">
+              <span class="architecture-label">ENTRY POINT</span>
+              <strong>Command-line interface</strong>
+              <span class="architecture-detail">Target selection · Assessment options</span>
+            </div>
+
+            <div class="architecture-connector"><span></span></div>
+
+            <div class="architecture-modules">
+              <div class="architecture-module">
+                <span>01</span>
+                <strong>Reconnaissance</strong>
+                <small>Discovery</small>
+              </div>
+              <div class="architecture-module">
+                <span>02</span>
+                <strong>Enumeration</strong>
+                <small>Exploration</small>
+              </div>
+              <div class="architecture-module">
+                <span>03</span>
+                <strong>Web assessment</strong>
+                <small>Assessment</small>
+              </div>
+              <div class="architecture-module">
+                <span>04</span>
+                <strong>Evidence</strong>
+                <small>Correlation</small>
+              </div>
+            </div>
+
+            <div class="architecture-connector"><span></span></div>
+
+            <div class="architecture-core">
+              <span class="architecture-label">CENTRAL ENGINE</span>
+              <strong>Core assessment framework</strong>
+              <div class="core-components">
+                <span>Lifecycle</span>
+                <span>Assessment IDs</span>
+                <span>Observations</span>
+                <span>Findings</span>
+                <span>Serialization</span>
+                <span>Registry</span>
+              </div>
+            </div>
+
+            <div class="architecture-connector"><span></span></div>
+
+            <div class="architecture-output">
+              <span class="architecture-label">OUTPUT &amp; EVIDENCE</span>
+              <div>
+                <strong>Structured JSON data</strong>
+                <strong>HTML reports</strong>
+                <strong>Verified exports</strong>
+              </div>
+            </div>
+          </div>
+
+          <p class="architecture-note">
+            Conceptual representation of the documented components and workflow.
+          </p>
+        </div>
+      </section>
+
+      <section class="project-section engineering-section">
+        <div class="container">
+          <div class="section-index">
+            <span>04</span><span class="index-line"></span>
+            <span>ENGINEERING</span>
+          </div>
+
+          <div class="section-content">
+            <p class="section-kicker">Beyond the features</p>
+            <h2>Built around structure, traceability and maintainability.</h2>
+            <p class="section-copy">
+              The engineering focus is on making assessment activity
+              consistent and its output useful beyond the command that
+              generated it.
+            </p>
+          </div>
+
+          <div class="engineering-list">
+            {engineering.map((item, index) => (
+              <article class="engineering-item">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <h3>{item[0]}</h3>
+                <p>{item[1]}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section responsibility-section">
+        <div class="container">
+          <div class="section-index">
+            <span>05</span><span class="index-line"></span>
+            <span>RESPONSIBLE USE</span>
+          </div>
+          <div class="responsibility-content">
+            <p class="section-kicker">A defined boundary</p>
+            <h2>Built for authorized security research.</h2>
+            <p>
+              Zyntra is intended for security assessments conducted with
+              permission and within a clearly defined scope. Its purpose is
+              to support investigation and documentation, not to authorize
+              testing against systems without consent.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-closing">
+        <div class="container">
+          <p class="section-kicker">THE PROJECT</p>
+          <h2>Understand the system.<br /><span>Understand what can go wrong.</span></h2>
+          <p>
+            Zyntra is an evolving engineering project. Its capabilities and
+            architecture continue to develop through implementation,
+            security research and practical validation.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="https://github.com/iamridwansec/zyntra" target="_blank" rel="noopener noreferrer">
+              View Zyntra on GitHub <span>↗</span>
+            </a>
+            <a class="secondary-link" href="/#projects">Back to projects <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter variant="project" returnHref="/#projects" />
+    <FloatingCV />
+  </body>
+</html>
+
+<style>
+  :global(body) { background: var(--background); }
+
+  .zyntra-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 125px 0 0;
+    background:
+      radial-gradient(ellipse at 78% 24%, rgba(75,130,91,.13), transparent 42%),
+      linear-gradient(180deg, #0b110d 0%, var(--background) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-breadcrumb {
+    display: flex;
+    gap: .8rem;
+    align-items: center;
+    color: var(--subtle);
+    font: .7rem var(--mono);
+    margin-bottom: 5rem;
+  }
+
+  .project-breadcrumb a { color: var(--muted); }
+  .project-breadcrumb a:hover { color: var(--accent); }
+
+  .hero-label, .hero-overline, .meta-label,
+  .architecture-label, .capability-number,
+  .capability-flag, .engineering-item > span {
+    font-family: var(--mono);
+    letter-spacing: .08em;
+    font-size: .65rem;
+  }
+
+  .hero-label {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(131,185,154,.6);
+  }
+
+  .label-divider {
+    height: 14px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .hero-overline {
+    color: var(--muted);
+    margin: 0 0 .6rem;
+  }
+
+  .zyntra-hero h1 {
+    font: 800 clamp(5rem, 13vw, 10.5rem)/.95 var(--display);
+    letter-spacing: -.09em;
+    margin: 0;
+  }
+
+  .zyntra-hero h1 span { color: var(--accent); }
+
+  .hero-statement {
+    font: 600 clamp(1.3rem, 3vw, 2rem)/1.4 var(--display);
+    letter-spacing: -.04em;
+    margin: 2rem 0 1rem;
+  }
+
+  .hero-description {
+    max-width: 690px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.8rem;
+    margin-top: 2.5rem;
+  }
+
+  .primary-link, .secondary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .8rem;
+    font-size: .83rem;
+    transition: color .2s ease, gap .2s ease;
+  }
+
+  .primary-link { color: var(--accent); }
+  .secondary-link { color: var(--muted); }
+  .primary-link:hover, .secondary-link:hover { color: var(--text); gap: 1.1rem; }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 6rem;
+    padding: 1.7rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero-meta > div {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    color: var(--text);
+    font-size: .8rem;
+  }
+
+  .meta-label { color: var(--subtle); }
+
+  .project-section { padding: 7rem 0; }
+
+  .section-index {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--muted);
+    font: .65rem var(--mono);
+    letter-spacing: .1em;
+    margin-bottom: 4rem;
+  }
+
+  .section-index > span:first-child { color: var(--accent); }
+
+  .index-line { width: 42px; height: 1px; background: var(--accent); opacity: .55; }
+
+  .section-content { max-width: 820px; margin-left: clamp(0rem, 10vw, 8rem); }
+
+  .section-kicker {
+    color: var(--accent);
+    font: .68rem var(--mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .section-content h2, .section-heading h2,
+  .responsibility-content h2 {
+    font: 700 clamp(2.1rem, 5vw, 3.7rem)/1.2 var(--display);
+    letter-spacing: -.065em;
+    margin: .8rem 0 1.3rem;
+  }
+
+  .section-copy {
+    color: var(--muted);
+    max-width: 700px;
+    font-size: .98rem;
+    line-height: 1.9;
+  }
+
+  .section-content .section-copy + .section-copy { margin-top: 1.1rem; }
+
+  .capabilities-section { background: #0a0f0c; }
+
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-heading h2 { max-width: 650px; margin-bottom: 0; }
+  .section-heading > .section-copy { max-width: 290px; }
+
+  .capability-list { border-top: 1px solid var(--border); }
+
+  .capability {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr) 100px;
+    gap: 2rem;
+    align-items: start;
+    padding: 2.4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .capability-number { color: var(--accent); padding-top: .45rem; }
+
+  .capability-body h3, .engineering-item h3 {
+    font: 600 1.3rem var(--display);
+    letter-spacing: -.035em;
+    margin: 0 0 .7rem;
+  }
+
+  .capability-body p, .engineering-item p {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.8;
+    max-width: 720px;
+    margin: 0;
+  }
+
+  .capability-flag {
+    justify-self: end;
+    color: var(--subtle);
+    padding-top: .4rem;
+  }
+
+  .architecture-section { overflow: hidden; }
+
+  .architecture {
+    max-width: 940px;
+    margin: 5rem auto 0;
+    padding: clamp(1.2rem, 4vw, 3rem);
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, rgba(20,34,25,.6), rgba(9,14,11,.75));
+  }
+
+  .architecture-entry, .architecture-core, .architecture-output {
+    border: 1px solid rgba(131,185,154,.25);
+    background: rgba(131,185,154,.035);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .architecture-label {
+    display: block;
+    color: var(--accent);
+    margin-bottom: .8rem;
+  }
+
+  .architecture-entry strong, .architecture-core > strong {
+    display: block;
+    font: 600 1.1rem var(--display);
+  }
+
+  .architecture-detail {
+    display: block;
+    color: var(--muted);
+    font-size: .8rem;
+    margin-top: .4rem;
+  }
+
+  .architecture-connector {
+    height: 42px;
+    display: grid;
+    place-items: center;
+  }
+
+  .architecture-connector span {
+    display: block;
+    height: 100%;
+    width: 1px;
+    background: linear-gradient(transparent, var(--accent), transparent);
+    opacity: .7;
+  }
+
+  .architecture-modules {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .8rem;
+  }
+
+  .architecture-module {
+    min-width: 0;
+    padding: 1.2rem .8rem;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.018);
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+  }
+
+  .architecture-module > span {
+    color: var(--accent);
+    font: .65rem var(--mono);
+  }
+
+  .architecture-module strong { font-size: .84rem; }
+  .architecture-module small { color: var(--subtle); font-size: .7rem; }
+
+  .core-components {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1.2rem;
+  }
+
+  .core-components span {
+    color: var(--muted);
+    font: .68rem var(--mono);
+    padding: .5rem .7rem;
+    border: 1px solid var(--border);
+  }
+
+  .architecture-output > div {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+
+  .architecture-output strong { font-size: .85rem; }
+
+  .architecture-note {
+    text-align: center;
+    color: var(--subtle);
+    font-size: .72rem;
+    margin-top: 1.2rem;
+  }
+
+  .engineering-section { background: #0a0f0c; }
+
+  .engineering-list {
+    margin: 4rem 0 0 clamp(0rem, 10vw, 8rem);
+    border-top: 1px solid var(--border);
+  }
+
+  .engineering-item {
+    display: grid;
+    grid-template-columns: 45px minmax(180px, .8fr) 1.2fr;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .engineering-item > span { color: var(--accent); }
+  .engineering-item h3 { font-size: 1rem; margin: 0; }
+  .engineering-item p { font-size: .85rem; }
+
+  .responsibility-content {
+    max-width: 760px;
+    margin-left: clamp(0rem, 10vw, 8rem);
+  }
+
+  .responsibility-content h2 { max-width: 650px; }
+  .responsibility-content > p:last-child {
+    color: var(--muted);
+    max-width: 650px;
+    line-height: 1.9;
+  }
+
+  .project-closing {
+    padding: 7rem 0;
+    border-top: 1px solid var(--border);
+    background:
+      radial-gradient(ellipse at 80% 80%, rgba(75,130,91,.12), transparent 50%),
+      #0a0f0c;
+  }
+
+  .project-closing h2 {
+    font: 700 clamp(2.5rem, 6vw, 5rem)/1.15 var(--display);
+    letter-spacing: -.07em;
+    margin: 1rem 0;
+  }
+
+  .project-closing h2 span { color: var(--muted); }
+
+  .project-closing > .container > p:not(.section-kicker) {
+    max-width: 650px;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .project-footer { border-top: 1px solid var(--border); }
+
+  .project-footer > .container {
+    min-height: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .project-footer p, .project-footer > .container > a:last-child {
+    color: var(--subtle);
+    font-size: .75rem;
+  }
+
+  .project-footer > .container > a:last-child:hover { color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .zyntra-hero { padding-top: 115px; }
+    .project-breadcrumb { margin-bottom: 4rem; }
+    .hero-meta { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .section-heading { align-items: flex-start; flex-direction: column; gap: .5rem; }
+    .capability { grid-template-columns: 42px minmax(0, 1fr); gap: 1rem; }
+    .capability-flag { grid-column: 2; justify-self: start; }
+    .architecture-modules { grid-template-columns: repeat(2, 1fr); }
+    .engineering-list { margin-left: 0; }
+    .engineering-item { grid-template-columns: 35px 1fr; gap: .7rem 1rem; }
+    .engineering-item p { grid-column: 2; }
+  }
+
+  @media (max-width: 520px) {
+    .zyntra-hero { padding-top: 125px; }
+    .project-breadcrumb { margin-bottom: 3rem; }
+    .hero-label { font-size: .56rem; gap: .5rem; }
+    .zyntra-hero h1 { font-size: clamp(4.5rem, 20vw, 7rem); }
+    .hero-description { font-size: .92rem; }
+    .hero-meta { margin-top: 4rem; gap: 1.3rem .8rem; }
+    .hero-meta > div { font-size: .72rem; }
+    .project-section { padding: 5rem 0; }
+    .section-index { margin-bottom: 2.5rem; font-size: .58rem; }
+    .section-content { margin-left: 0; }
+    .section-content h2, .section-heading h2,
+    .responsibility-content h2 { font-size: clamp(2rem, 8vw, 2.8rem); }
+    .section-copy { font-size: .9rem; }
+    .capability { padding: 1.8rem 0; }
+    .capability-body h3 { font-size: 1.1rem; }
+    .capability-body p { font-size: .85rem; }
+    .architecture { margin-top: 3rem; padding: 1rem; }
+    .architecture-module { padding: .9rem .65rem; }
+    .architecture-module strong { font-size: .75rem; }
+    .architecture-module small { font-size: .65rem; }
+    .core-components { gap: .4rem; }
+    .core-components span { font-size: .58rem; padding: .4rem; }
+    .architecture-output > div { flex-direction: column; gap: .7rem; }
+    .responsibility-content { margin-left: 0; }
+    .project-closing { padding: 5rem 0; }
+    .project-footer > .container {
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .primary-link, .secondary-link { transition: none; }
+  }
+</style>

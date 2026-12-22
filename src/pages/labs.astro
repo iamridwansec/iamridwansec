@@ -1,0 +1,1124 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Labs — Ridwan Popoola | iamridwansec"
+  description="Practical cybersecurity labs, technical experiments and hands-on learning by Ridwan Popoola."
+>
+  <main class="labs-page">
+    <section class="labs-hero container">
+      <div class="page-index">
+        <span>~/labs</span>
+        <span>PRACTICE / EXPERIMENTATION / DISCOVERY</span>
+      </div>
+
+      <p class="eyebrow">PRACTICAL / TECHNICAL EXPLORATION</p>
+
+      <h1>
+        Learning through<br />
+        <span>investigation.</span>
+      </h1>
+
+      <p class="hero-description">
+        Practical exercises exploring detection engineering, network behaviour,
+        application security, Linux and cloud infrastructure through hands-on
+        experimentation.
+      </p>
+</section>
+
+    <section class="lab-overview">
+  <div class="container">
+    <div class="section-heading">
+      <span>01 / TECHNICAL WORKSPACES</span>
+      <span>FIVE AREAS OF EXPLORATION</span>
+    </div>
+
+    <div class="lab-workspace">
+
+      <article class="workspace-feature">
+        <div class="workspace-topline">
+          <span>01 / SIEM &amp; DETECTION ENGINEERING</span>
+          <span class="workspace-state">PRACTICAL LAB</span>
+        </div>
+
+        <div class="workspace-feature-content">
+          <div>
+            <p class="workspace-kicker">LOG ANALYSIS / DETECTION DEVELOPMENT</p>
+            <h2>Understanding what<br />systems reveal.</h2>
+            <p class="workspace-description">
+              A hands-on Wazuh detection engineering lab documenting custom
+              decoders, security detection rules, log analysis and validated
+              security monitoring exercises.
+            </p>
+            <div class="workspace-tags">
+              <span>WAZUH</span>
+              <span>CUSTOM DECODERS</span>
+              <span>DETECTION RULES</span>
+              <span>LOG ANALYSIS</span>
+            </div>
+            <a class="workspace-link"
+               href="https://github.com/iamridwansec/logs-and-detection"
+               target="_blank" rel="noopener noreferrer">
+              VIEW REPOSITORY <span>↗</span>
+            </a>
+          </div>
+
+          <div class="detection-visual" aria-hidden="true">
+            <div class="detection-visual-head">
+              <span>EVENT MONITOR</span>
+              <span>WAZUH / 001</span>
+            </div>
+            <div class="event-line"><span>01</span><i></i><b>LOG RECEIVED</b><em>INPUT</em></div>
+            <div class="event-line"><span>02</span><i></i><b>DECODER MATCH</b><em>PARSE</em></div>
+            <div class="event-line"><span>03</span><i></i><b>RULE EVALUATION</b><em>ANALYSE</em></div>
+            <div class="event-line event-highlight"><span>04</span><i></i><b>ALERT GENERATED</b><em>DETECT</em></div>
+            <div class="detection-visual-foot">ILLUSTRATIVE DETECTION WORKFLOW</div>
+          </div>
+        </div>
+      </article>
+
+      <div class="workspace-grid">
+
+        <article class="workspace-panel network-panel">
+          <div class="workspace-topline">
+            <span>02 / NETWORK ANALYSIS</span>
+            <span class="workspace-number">02</span>
+          </div>
+          <div class="workspace-icon" aria-hidden="true">⌁</div>
+          <h3>Network Traffic &amp;<br />Infrastructure Analysis</h3>
+          <p>
+            Practical analysis of DNS, TCP, HTTP and TLS traffic, alongside
+            network design, addressing, routing and troubleshooting exercises.
+          </p>
+          <div class="workspace-tags">
+            <span>WIRESHARK</span><span>CISCO</span><span>TCP/IP</span>
+          </div>
+          <div class="workspace-links">
+            <a href="https://github.com/iamridwansec/Network-Security-Analysis-Labs"
+               target="_blank" rel="noopener noreferrer">TRAFFIC ANALYSIS ↗</a>
+            <a href="https://github.com/iamridwansec/Cisco-Packet-Tracer-Labs"
+               target="_blank" rel="noopener noreferrer">CISCO LABS ↗</a>
+          </div>
+          <details class="workspace-details">
+            <summary>Explore technical focus <span>＋</span></summary>
+            <p>Protocol inspection, packet analysis, network topology, IP addressing, routing and troubleshooting.</p>
+          </details>
+        </article>
+
+        <article class="workspace-panel web-panel">
+          <div class="workspace-topline">
+            <span>03 / APPLICATION SECURITY</span>
+            <span class="workspace-number">03</span>
+          </div>
+          <div class="workspace-icon" aria-hidden="true">⌘</div>
+          <h3>Web Application<br />Security</h3>
+          <p>
+            Hands-on web security exercises covering DVWA testing, HTTP,
+            request analysis, sessions, authentication, authorization and
+            access control.
+          </p>
+          <div class="workspace-tags">
+            <span>BURP SUITE</span><span>DVWA</span><span>HTTP</span>
+          </div>
+          <div class="workspace-links">
+            <a href="https://github.com/iamridwansec/DVWA-Web-Security-Lab"
+               target="_blank" rel="noopener noreferrer">DVWA LAB ↗</a>
+            <a href="https://github.com/iamridwansec/web-security-fundamentals"
+               target="_blank" rel="noopener noreferrer">WEB FUNDAMENTALS ↗</a>
+            <a href="https://github.com/iamridwansec/owasp-juice-shop"
+               target="_blank" rel="noopener noreferrer">JUICE SHOP ↗</a>
+          </div>
+          <details class="workspace-details">
+            <summary>Explore technical focus <span>＋</span></summary>
+            <p>HTTP request and response behaviour, session handling, authentication, authorization and access-control testing.</p>
+          </details>
+        </article>
+
+        <article class="workspace-panel linux-panel">
+          <div class="workspace-topline">
+            <span>04 / LINUX &amp; TOOLING</span>
+            <span class="workspace-number">04</span>
+          </div>
+          <div class="workspace-icon" aria-hidden="true">$_</div>
+          <h3>Linux &amp; Security<br />Tooling</h3>
+          <p>
+            Documenting Linux command-line practice and structured
+            problem-solving through Kali Linux and OverTheWire Bandit exercises.
+          </p>
+          <div class="workspace-tags">
+            <span>KALI LINUX</span><span>BASH</span><span>BANDIT</span>
+          </div>
+          <div class="workspace-links">
+            <a href="https://github.com/iamridwansec/linux-command-cheat-sheat-lab"
+               target="_blank" rel="noopener noreferrer">LINUX COMMANDS ↗</a>
+            <a href="https://github.com/iamridwansec/OverTheWire-Bandit-Labs"
+               target="_blank" rel="noopener noreferrer">BANDIT LABS ↗</a>
+          </div>
+          <details class="workspace-details">
+            <summary>Explore technical focus <span>＋</span></summary>
+            <p>Command-line utilities, file permissions, shell operations, Linux fundamentals and structured challenge-solving.</p>
+          </details>
+        </article>
+
+        <article class="workspace-panel cloud-panel">
+          <div class="workspace-topline">
+            <span>05 / CLOUD &amp; IDENTITY</span>
+            <span class="workspace-number">05</span>
+          </div>
+          <div class="workspace-icon" aria-hidden="true">◇</div>
+          <h3>Cloud Security &amp;<br />Identity Management</h3>
+          <p>
+            Exploring Microsoft Azure security foundations, identity and access
+            management, role-based access control, least privilege, activity
+            logging and storage security.
+          </p>
+          <div class="workspace-tags">
+            <span>MICROSOFT AZURE</span><span>IAM</span><span>RBAC</span>
+          </div>
+          <div class="workspace-links">
+            <a href="https://github.com/iamridwansec/Azure-Cloud-Basics-and-IAM"
+               target="_blank" rel="noopener noreferrer">AZURE &amp; IAM LAB ↗</a>
+          </div>
+          <details class="workspace-details">
+            <summary>Explore technical focus <span>＋</span></summary>
+            <p>Azure identity concepts, role assignments, access permissions, least privilege and cloud activity visibility.</p>
+          </details>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="lab-method container">
+      <div class="section-heading">
+        <span>02 / EXPERIMENT METHOD</span>
+        <span>HOW I APPROACH A LAB</span>
+      </div>
+
+      <div class="method-layout">
+        <div class="method-intro">
+          <p class="eyebrow">A REPEATABLE PROCESS</p>
+          <h2>Explore with curiosity. Investigate with purpose.</h2>
+          <p>
+            Practical work is more useful when it produces understanding.
+            Each experiment should have a question, a controlled environment
+            and observations worth documenting.
+          </p>
+        </div>
+
+        <div class="method-steps">
+          <div class="method-step">
+            <span>01</span>
+            <div>
+              <h3>Define</h3>
+              <p>Establish the question and the scope of the exercise.</p>
+            </div>
+          </div>
+          <div class="method-step">
+            <span>02</span>
+            <div>
+              <h3>Explore</h3>
+              <p>Examine the environment and understand its behaviour.</p>
+            </div>
+          </div>
+          <div class="method-step">
+            <span>03</span>
+            <div>
+              <h3>Test</h3>
+              <p>Use appropriate tools to investigate the question.</p>
+            </div>
+          </div>
+          <div class="method-step">
+            <span>04</span>
+            <div>
+              <h3>Document</h3>
+              <p>Record evidence, limitations and lessons learned.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-outro">
+      <div class="container">
+        <p class="eyebrow">THE WORK CONTINUES</p>
+        <h2>
+          Knowledge grows<br />
+          <span>through experimentation.</span>
+        </h2>
+        <a href="/projects">Explore what I'm building <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .labs-page {
+    overflow: hidden;
+    background: #080b09;
+    color: #edf2ed;
+  }
+
+  .container {
+    width: min(1160px, calc(100% - 64px));
+    margin-inline: auto;
+  }
+
+  .labs-hero {
+    position: relative;
+    padding-top: 145px;
+    padding-bottom: 100px;
+  }
+
+  .page-index,
+  .section-heading,
+  .system-status,
+  .lab-meta,
+  .tag-list,
+  .visual-coordinate,
+  .visual-caption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+  }
+
+  .page-index,
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: #829087;
+  }
+
+  .page-index {
+    padding-bottom: 72px;
+    border-bottom: 1px solid rgba(220, 240, 224, .13);
+    margin-bottom: 72px;
+  }
+
+  .eyebrow {
+    color: #8fcca4;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .16em;
+  }
+
+  .labs-hero h1 {
+    position: relative;
+    z-index: 2;
+    margin: 26px 0;
+    font-size: clamp(3.5rem, 8.5vw, 7.7rem);
+    line-height: .99;
+    letter-spacing: -.075em;
+    font-weight: 500;
+  }
+
+  .labs-hero h1 span,
+  .lab-outro h2 span {
+    color: #8fcca4;
+  }
+
+  .hero-description {
+    position: relative;
+    z-index: 2;
+    max-width: 570px;
+    color: #aab6ac;
+    font-size: 17px;
+    line-height: 1.85;
+  }
+
+  .system-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+    color: #9ba99f;
+    font-size: 9px;
+  }
+
+  .status-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8fcca4;
+    box-shadow: 0 0 12px rgba(143, 204, 164, .75);
+    animation: status-pulse 2s ease-in-out infinite;
+  }
+
+  .status-divider {
+    color: #526257;
+  }
+
+  .lab-visual {
+    position: relative;
+    height: 350px;
+    margin-top: 85px;
+    overflow: hidden;
+    border: 1px solid rgba(143, 204, 164, .2);
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(61, 116, 79, .14), transparent 55%),
+      #0a100c;
+  }
+
+  .lab-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(143, 204, 164, .1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(143, 204, 164, .1) 1px, transparent 1px);
+    background-size: 42px 42px;
+    animation: grid-drift 22s linear infinite;
+  }
+
+  .scan-line {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #8fcca4, transparent);
+    box-shadow: 0 0 16px rgba(143, 204, 164, .45);
+    animation: scan 7s ease-in-out infinite;
+  }
+
+  .visual-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(143, 204, 164, .2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .ring-one {
+    width: 230px;
+    height: 230px;
+    animation: ring-rotate 18s linear infinite;
+  }
+
+  .ring-two {
+    width: 310px;
+    height: 310px;
+    border-style: dashed;
+    animation: ring-rotate 35s linear infinite reverse;
+  }
+
+  .visual-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transform: translate(-50%, -50%);
+  }
+
+  .center-mark {
+    color: #8fcca4;
+    font-size: 65px;
+    font-weight: 500;
+    letter-spacing: -.1em;
+  }
+
+  .center-label {
+    color: #9aaa9e;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .15em;
+    white-space: nowrap;
+  }
+
+  .visual-cross {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 1px solid #8fcca4;
+    opacity: .7;
+  }
+
+  .cross-one {
+    top: 25%;
+    left: 24%;
+  }
+
+  .cross-two {
+    right: 23%;
+    bottom: 25%;
+  }
+
+  .visual-coordinate,
+  .visual-caption {
+    position: absolute;
+    z-index: 3;
+    color: #71877a;
+    font-size: 9px;
+  }
+
+  .coordinate-one {
+    top: 22px;
+    left: 24px;
+  }
+
+  .coordinate-two {
+    top: 22px;
+    right: 24px;
+  }
+
+  .visual-caption {
+    right: 24px;
+    bottom: 22px;
+  }
+
+  .lab-overview {
+    padding: 78px 0 100px;
+    border-top: 1px solid rgba(220, 240, 224, .13);
+    border-bottom: 1px solid rgba(220, 240, 224, .13);
+  }
+
+  .section-heading {
+    margin-bottom: 42px;
+  }
+
+  .section-heading span:first-child {
+    color: #8fcca4;
+  }
+
+  .lab-list {
+    border-top: 1px solid rgba(220, 240, 224, .15);
+  }
+
+  .lab-item {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) 45px;
+    gap: 25px;
+    padding: 38px 0;
+    border-bottom: 1px solid rgba(220, 240, 224, .15);
+    transition: padding .3s ease, background .3s ease;
+  }
+
+  .lab-item:hover {
+    padding-inline: 12px;
+    background: rgba(143, 204, 164, .025);
+  }
+
+  .lab-index,
+  .lab-symbol {
+    color: #8fcca4;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+  }
+
+  .lab-symbol {
+    justify-self: end;
+    font-size: 30px;
+    opacity: .7;
+    transition: transform .35s ease, opacity .35s ease;
+  }
+
+  .lab-item:hover .lab-symbol {
+    transform: rotate(18deg) scale(1.12);
+    opacity: 1;
+  }
+
+  .lab-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    color: #819087;
+    font-size: 9px;
+  }
+
+  .state {
+    padding: 5px 8px;
+    border: 1px solid rgba(143, 204, 164, .25);
+    color: #8fcca4;
+    font-size: 8px;
+  }
+
+  .state.planned {
+    border-color: rgba(220, 190, 125, .3);
+    color: #c7ae79;
+  }
+
+  .lab-content h2 {
+    margin: 18px 0 13px;
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -.045em;
+    font-weight: 500;
+  }
+
+  .lab-content > p {
+    max-width: 700px;
+    margin: 0;
+    color: #aab6ac;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 18px;
+    margin-top: 24px;
+    color: #75867a;
+    font-size: 8px;
+  }
+
+  .tag-list span::before {
+    content: '/ ';
+    color: #8fcca4;
+  }
+
+  .lab-method {
+    padding-top: 105px;
+    padding-bottom: 110px;
+  }
+
+  .method-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+  }
+
+  .method-intro h2 {
+    max-width: 480px;
+    margin: 25px 0;
+    font-size: clamp(2.3rem, 4.5vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+    font-weight: 500;
+  }
+
+  .method-intro > p:last-child {
+    max-width: 460px;
+    color: #aab6ac;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .method-steps {
+    border-top: 1px solid rgba(220, 240, 224, .15);
+  }
+
+  .method-step {
+    display: grid;
+    grid-template-columns: 45px 1fr;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(220, 240, 224, .15);
+  }
+
+  .method-step > span {
+    color: #8fcca4;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+  }
+
+  .method-step h3 {
+    margin: 0 0 7px;
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .method-step p {
+    margin: 0;
+    color: #aab6ac;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .lab-outro {
+    padding: 95px 0 120px;
+    border-top: 1px solid rgba(220, 240, 224, .13);
+    background: radial-gradient(ellipse at 75% 100%, rgba(55, 105, 72, .12), transparent 55%);
+  }
+
+  .lab-outro h2 {
+    margin: 25px 0 32px;
+    font-size: clamp(2.8rem, 6.5vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -.065em;
+    font-weight: 500;
+  }
+
+  .lab-outro a {
+    color: #8fcca4;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-decoration: none;
+  }
+
+  .lab-outro a span {
+    margin-left: 8px;
+  }
+
+  @keyframes status-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 12px rgba(143, 204, 164, .75); }
+    50% { opacity: .45; box-shadow: 0 0 3px rgba(143, 204, 164, .3); }
+  }
+
+  @keyframes grid-drift {
+    from { background-position: 0 0; }
+    to { background-position: 42px 42px; }
+  }
+
+  @keyframes scan {
+    0%, 100% { transform: translateY(0); opacity: 0; }
+    10%, 80% { opacity: .8; }
+    90% { transform: translateY(350px); opacity: 0; }
+  }
+
+  @keyframes ring-rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  @media (max-width: 760px) {
+    .container {
+      width: min(100% - 40px, 600px);
+    }
+
+    .labs-hero {
+      padding-top: 115px;
+      padding-bottom: 75px;
+    }
+
+    .page-index {
+      padding-bottom: 45px;
+      margin-bottom: 55px;
+      font-size: 8px;
+    }
+
+    .page-index span:last-child,
+    .section-heading span:last-child {
+      display: none;
+    }
+
+    .labs-hero h1 {
+      font-size: clamp(3.3rem, 12vw, 5.8rem);
+    }
+
+    .hero-description {
+      font-size: 15px;
+    }
+
+    .lab-visual {
+      height: 280px;
+      margin-top: 60px;
+    }
+
+    .ring-one {
+      width: 180px;
+      height: 180px;
+    }
+
+    .ring-two {
+      width: 245px;
+      height: 245px;
+    }
+
+    .lab-overview {
+      padding: 60px 0 75px;
+    }
+
+    .lab-item {
+      grid-template-columns: 30px minmax(0, 1fr) 25px;
+      gap: 12px;
+      padding: 30px 0;
+    }
+
+    .lab-item:hover {
+      padding-inline: 5px;
+    }
+
+    .lab-content h2 {
+      font-size: 1.65rem;
+    }
+
+    .lab-content > p {
+      font-size: 13px;
+    }
+
+    .lab-method {
+      padding-top: 75px;
+      padding-bottom: 80px;
+    }
+
+    .method-layout {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .lab-outro {
+      padding: 75px 0 90px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .container {
+      width: calc(100% - 32px);
+    }
+
+    .system-status {
+      font-size: 8px;
+      gap: 8px;
+    }
+
+    .visual-caption {
+      font-size: 7px;
+    }
+
+    .tag-list {
+      gap: 9px 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status-indicator,
+    .lab-grid,
+    .scan-line,
+    .ring-one,
+    .ring-two {
+      animation: none;
+    }
+
+    .lab-item,
+    .lab-symbol {
+      transition: none;
+    }
+  }
+
+/* ===== ASYMMETRIC TECHNICAL LAB WORKSPACE ===== */
+
+.lab-workspace {
+  display: grid;
+  gap: 18px;
+}
+
+.workspace-feature {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(25px, 4vw, 48px);
+  border: 1px solid rgba(143, 204, 164, .24);
+  background:
+    radial-gradient(ellipse at 85% 40%, rgba(65, 119, 81, .13), transparent 48%),
+    #0c130e;
+}
+
+.workspace-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: #8fcca4;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .11em;
+}
+
+.workspace-state {
+  padding: 6px 9px;
+  border: 1px solid rgba(143, 204, 164, .3);
+  color: #a1d5b0;
+  white-space: nowrap;
+}
+
+.workspace-feature-content {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+  padding-top: 55px;
+}
+
+.workspace-kicker {
+  color: #819589;
+  font: 9px 'IBM Plex Mono', monospace;
+  letter-spacing: .13em;
+}
+
+.workspace-feature h2 {
+  margin: 20px 0;
+  font-size: clamp(2.5rem, 5vw, 4.8rem);
+  line-height: 1.02;
+  letter-spacing: -.065em;
+  font-weight: 500;
+}
+
+.workspace-description,
+.workspace-panel > p {
+  color: #aab6ac;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.workspace-description {
+  max-width: 520px;
+}
+
+.workspace-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 16px;
+  margin-top: 22px;
+  color: #82968a;
+  font: 8px 'IBM Plex Mono', monospace;
+  letter-spacing: .08em;
+}
+
+.workspace-tags span::before {
+  content: '/ ';
+  color: #8fcca4;
+}
+
+.workspace-link,
+.workspace-links a {
+  display: inline-block;
+  color: #8fcca4;
+  font: 9px 'IBM Plex Mono', monospace;
+  letter-spacing: .08em;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.workspace-link {
+  margin-top: 30px;
+}
+
+.workspace-link:hover,
+.workspace-links a:hover {
+  color: #d0f0d9;
+}
+
+.workspace-link span {
+  margin-left: 8px;
+}
+
+.detection-visual {
+  padding: 22px;
+  border: 1px solid rgba(143, 204, 164, .17);
+  background: rgba(5, 10, 7, .65);
+}
+
+.detection-visual-head,
+.detection-visual-foot {
+  display: flex;
+  justify-content: space-between;
+  color: #71877a;
+  font: 8px 'IBM Plex Mono', monospace;
+  letter-spacing: .1em;
+}
+
+.detection-visual-head {
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(143, 204, 164, .15);
+}
+
+.event-line {
+  display: grid;
+  grid-template-columns: 22px 8px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(143, 204, 164, .1);
+  color: #a6b5aa;
+  font: 8px 'IBM Plex Mono', monospace;
+  letter-spacing: .06em;
+}
+
+.event-line > span,
+.event-line em {
+  color: #71877a;
+  font-style: normal;
+}
+
+.event-line i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #648b70;
+  box-shadow: 0 0 9px rgba(143, 204, 164, .35);
+}
+
+.event-highlight {
+  color: #b5dfc0;
+}
+
+.event-highlight i {
+  background: #8fcca4;
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+.detection-visual-foot {
+  padding-top: 18px;
+  font-size: 7px;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.workspace-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid rgba(220, 240, 224, .13);
+  background: #0b100d;
+  transition: border-color .3s ease, transform .3s ease, background .3s ease;
+}
+
+.workspace-panel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(143, 204, 164, .38);
+  background: #0e1510;
+}
+
+.workspace-number {
+  color: #64766a;
+}
+
+.workspace-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin: 34px 0 18px;
+  border: 1px solid rgba(143, 204, 164, .25);
+  color: #8fcca4;
+  font-size: 25px;
+}
+
+.workspace-panel h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  font-weight: 500;
+}
+
+.workspace-panel > p {
+  margin: 0;
+  max-width: 520px;
+}
+
+.workspace-panel .workspace-tags {
+  margin-top: 22px;
+}
+
+.workspace-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 20px;
+  margin-top: 25px;
+}
+
+.workspace-links a {
+  font-size: 8px;
+}
+
+.workspace-details {
+  margin-top: 24px;
+  border-top: 1px solid rgba(220, 240, 224, .13);
+}
+
+.workspace-details summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 17px;
+  color: #9caf9f;
+  cursor: pointer;
+  list-style: none;
+  font: 9px 'IBM Plex Mono', monospace;
+  letter-spacing: .07em;
+}
+
+.workspace-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.workspace-details summary span {
+  color: #8fcca4;
+  transition: transform .2s ease;
+}
+
+.workspace-details[open] summary span {
+  transform: rotate(45deg);
+}
+
+.workspace-details > p {
+  margin: 15px 0 0;
+  color: #9eada2;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (min-width: 761px) {
+  .workspace-feature {
+    min-height: 390px;
+  }
+
+  .workspace-panel:nth-child(2),
+  .workspace-panel:nth-child(3) {
+    min-height: 390px;
+  }
+
+  .workspace-panel:nth-child(4),
+  .workspace-panel:nth-child(5) {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 760px) {
+  .workspace-feature-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-top: 38px;
+  }
+
+  .workspace-feature h2 {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-panel {
+    padding: 24px;
+  }
+
+  .workspace-panel:hover {
+    transform: none;
+  }
+
+  .detection-visual {
+    padding: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-panel,
+  .workspace-link,
+  .workspace-links a,
+  .workspace-details summary span {
+    transition: none;
+  }
+
+  .event-highlight i {
+    animation: none;
+  }
+}
+</style>

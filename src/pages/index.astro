@@ -1,16 +1,602 @@
 ---
+import '../styles/global.css';
+import SiteFooter from '../components/SiteFooter.astro';
+import FloatingCV from '../components/FloatingCV.astro';
+
+const navigation = [
+  { label: 'About', href: '/about' },
+  { label: 'Research', href: '/research' },
+  { label: 'Labs', href: '/labs' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Certifications', href: '/certifications' },
+  { label: 'Journey', href: '/journey' },
+  { label: 'Contact', href: '/about#contact' },
+];
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b09" />
+    <meta name="description" content="Ridwan Popoola — Ridwan Popoola — IT Security & Cybersecurity Practitioner focused on application security, network security and security assessment." />
+    <title>Ridwan Popoola — iamridwansec</title>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="navigation container" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Ridwan Popoola — Home">
+          <span class="brand-name">Ridwan Popoola</span>
+        </a>
+        <div class="nav-links">
+          {navigation.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))}
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="atmosphere-grid"></div>
+          <div class="atmosphere-glow"></div>
+          <div class="atmosphere-orbit orbit-one"></div>
+          <div class="atmosphere-orbit orbit-two"></div>
+        </div>
+
+        <div class="hero-content container">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            IAMRIDWANSEC / APPLICATION SECURITY
+          </p>
+
+          <p class="chapter">~/perspective</p>
+
+          <h1>
+            Beyond what is seen.
+            <span class="accent-period">Beyond what is assumed.</span>
+          </h1>
+
+          <p class="hero-description">
+            Understanding begins when we look deeper.
+          </p>
+
+          <div class="hero-identity">
+            <p class="hero-person-name">Ridwan Popoola</p>
+            <p class="hero-person-role">IT Security &amp; Cybersecurity Practitioner</p>
+            <p class="hero-person-focus">Application Security <span>·</span> Network Security <span>·</span> Security Assessment</p>
+            <p class="hero-person-intro">
+              I explore applications, networks and systems to understand how they work,
+              question their design and investigate where weaknesses may emerge.
+            </p>
+          </div>
+
+          <aside class="hero-research-profile" aria-label="Research profile">
+            <div class="profile-topline">
+              <span>RESEARCH PROFILE</span>
+              <span>01 / 04</span>
+            </div>
+
+            <div class="profile-entry">
+              <span class="profile-label">BASED</span>
+              <span class="profile-value">Lagos, Nigeria</span>
+            </div>
+
+            <div class="profile-entry">
+              <span class="profile-label">CURRENT FOCUS</span>
+              <span class="profile-value">Application security research</span>
+            </div>
+
+            <div class="profile-entry">
+              <span class="profile-label">BUILDING</span>
+              <span class="profile-value">Independent security tools</span>
+            </div>
+
+            <div class="profile-entry">
+              <span class="profile-label">APPROACH</span>
+              <span class="profile-value">Investigate · Validate · Understand</span>
+            </div>
+          </aside>
+
+          <a class="explore-link" href="#investigation-exhibit">
+            Explore the investigation <span>↘</span>
+          </a>
+        </div>
+
+      </section>
+
+
+
+      <section class="investigation-exhibit" id="investigation-exhibit" aria-labelledby="exhibit-title">
+        <div class="exhibit-container">
+          <div class="exhibit-topline">
+            <span><i class="exhibit-live-dot"></i> FIELD NOTE / APPLICATION SECURITY</span>
+            <span>MEDMART / APPLICATION SECURITY</span>
+          </div>
+
+          <div class="exhibit-heading">
+            <div>
+              <p class="section-kicker">An investigation in motion</p>
+              <h2 id="exhibit-title">Following the evidence<span>.</span></h2>
+            </div>
+            <p class="exhibit-intro">
+              A reconstruction of an ongoing XSS investigation.
+              From an observed rendering sink to demonstrated browser-side execution.
+            </p>
+          </div>
+
+          <div class="exhibit-console">
+            <div class="console-heading">
+              <div class="console-identity">
+                <span class="console-symbol">◈</span>
+                <span>INVESTIGATION / REPLAY</span>
+              </div>
+              <span class="console-state"><i></i> RESEARCH ACTIVE</span>
+            </div>
+
+            <div class="exhibit-workspace">
+              <div class="exhibit-visual" aria-label="Conceptual investigation flow">
+                <div class="visual-coordinate">FIG. 001 <span>CLIENT-SIDE RENDERING</span></div>
+
+                <div class="flow-track">
+                  <div class="flow-node" data-flow-node="0">
+                    <span class="flow-node-index">01</span>
+                    <span class="flow-node-icon">⌁</span>
+                    <strong>INPUT</strong>
+                    <small>Source under review</small>
+                  </div>
+                  <div class="flow-connector" data-flow-line="0"><span></span></div>
+                  <div class="flow-node" data-flow-node="1">
+                    <span class="flow-node-index">02</span>
+                    <span class="flow-node-icon">&lt;/&gt;</span>
+                    <strong>RENDERING</strong>
+                    <small>HTML handling</small>
+                  </div>
+                  <div class="flow-connector" data-flow-line="1"><span></span></div>
+                  <div class="flow-node" data-flow-node="2">
+                    <span class="flow-node-index">03</span>
+                    <span class="flow-node-icon">◇</span>
+                    <strong>DOM SINK</strong>
+                    <small>innerHTML observed</small>
+                  </div>
+                  <div class="flow-connector" data-flow-line="2"><span></span></div>
+                  <div class="flow-node" data-flow-node="3">
+                    <span class="flow-node-index">04</span>
+                    <span class="flow-node-icon">⌘</span>
+                    <strong>BROWSER</strong>
+                    <small>Execution observed</small>
+                  </div>
+                </div>
+
+                <div class="api-activity" aria-label="Illustrative API communication animation">
+                  <div class="api-activity-heading">
+                    <span><i class="api-signal"></i> CLIENT / SERVER COMMUNICATION</span>
+                    <span>ILLUSTRATIVE EXCHANGE</span>
+                  </div>
+
+                  <div class="api-exchange">
+                    <div class="api-endpoint">
+                      <span class="api-endpoint-icon">⌘</span>
+                      <span>CLIENT</span>
+                    </div>
+
+                    <div class="api-transmission">
+                      <div class="api-message api-get">
+                        <span class="api-method">GET</span>
+                        <span class="api-path">/api/resource</span>
+                        <span class="api-direction">REQUEST <b>→</b></span>
+                      </div>
+                      <div class="api-message api-response api-get-response">
+                        <span class="api-status">200</span>
+                        <span class="api-path">OK</span>
+                        <span class="api-direction">← <b>RESPONSE</b></span>
+                      </div>
+                      <div class="api-message api-post">
+                        <span class="api-method">POST</span>
+                        <span class="api-path">/api/session</span>
+                        <span class="api-direction">REQUEST <b>→</b></span>
+                      </div>
+                      <div class="api-message api-response api-post-response">
+                        <span class="api-status">201</span>
+                        <span class="api-path">CREATED</span>
+                        <span class="api-direction">← <b>RESPONSE</b></span>
+                      </div>
+                    </div>
+
+                    <div class="api-endpoint api-server">
+                      <span class="api-endpoint-icon">⌘</span>
+                      <span>SERVER</span>
+                    </div>
+                  </div>
+
+                  <div class="api-activity-footer">
+                    <span>HTTP / REQUEST-RESPONSE CYCLE</span>
+                    <span class="api-stream-status">STREAM SIMULATION <i></i></span>
+                  </div>
+                </div>
+
+                <div class="visual-foot">
+                  <span>RECONSTRUCTED INVESTIGATION FLOW</span>
+                  <span>NOT A CAPTURED REQUEST TRACE</span>
+                </div>
+              </div>
+
+              <div class="exhibit-details">
+                <div class="stage-counter">
+                  <span>INVESTIGATION STAGE</span>
+                  <strong id="exhibit-stage-number">01 <span>/ 04</span></strong>
+                </div>
+
+                <div class="stage-content" aria-live="polite" aria-atomic="true">
+                  <p class="stage-label" id="exhibit-stage-label">DISCOVERY</p>
+                  <h3 id="exhibit-stage-title">A suspicious rendering path.</h3>
+                  <p id="exhibit-stage-description">
+                    Browser developer tools revealed the use of innerHTML.
+                    This became the starting point for examining how application
+                    content reached the page.
+                  </p>
+                  <div class="stage-evidence">
+                    <span class="evidence-marker"></span>
+                    <div>
+                      <small>OBSERVATION</small>
+                      <strong id="exhibit-stage-evidence">innerHTML identified during inspection</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stage-navigation">
+                  <div class="stage-buttons" role="group" aria-label="Investigation stages">
+                    <button type="button" class="stage-button is-active" data-stage="0" aria-label="Stage 1: Discovery" aria-pressed="true">01</button>
+                    <button type="button" class="stage-button" data-stage="1" aria-label="Stage 2: Injection" aria-pressed="false">02</button>
+                    <button type="button" class="stage-button" data-stage="2" aria-label="Stage 3: Execution" aria-pressed="false">03</button>
+                    <button type="button" class="stage-button" data-stage="3" aria-label="Stage 4: Validation" aria-pressed="false">04</button>
+                  </div>
+                  <button type="button" class="replay-button" id="exhibit-replay">
+                    <span aria-hidden="true">↻</span> Replay investigation
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="exhibit-bottomline">
+              <span>OBSERVED BEHAVIOUR <b>03</b></span>
+              <span>UNRESOLVED CORRELATION <b>01</b></span>
+              <span class="bottomline-status">CONCLUSIONS SUBJECT TO VALIDATION</span>
+            </div>
+          </div>
+
+          <div class="exhibit-caption">
+            <span>RESEARCH / 001</span>
+            <a href="/research/medmart-xss">Explore the full investigation <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+
+
+<script>
+  const exhibit = document.querySelector('#investigation-exhibit');
+
+  if (exhibit) {
+    const stages = [
+      {
+        label: 'DISCOVERY',
+        title: 'A suspicious rendering path.',
+        description: 'Browser developer tools revealed the use of innerHTML. This became the starting point for examining how application content reached the page.',
+        evidence: 'innerHTML identified during inspection',
+        active: [0, 1, 2]
+      },
+      {
+        label: 'HTML INJECTION',
+        title: 'Markup reaches the output.',
+        description: 'Controlled HTML injection testing demonstrated that supplied markup appeared in the application output. This established a reason to investigate the rendering behaviour further.',
+        evidence: 'Supplied HTML observed in application output',
+        active: [0, 1, 2]
+      },
+      {
+        label: 'EXECUTION',
+        title: 'Browser-side execution observed.',
+        description: 'JavaScript execution was observed during testing in Owner and Cashier profile sessions. This moved the investigation beyond markup injection alone.',
+        evidence: 'Execution observed in two profile sessions',
+        active: [1, 2, 3]
+      },
+      {
+        label: 'VALIDATION',
+        title: 'The evidence still has questions.',
+        description: 'The complete input source and DOM execution path have not yet been correlated. Further tracing and evidence documentation are still required before confirming the precise vulnerability classification.',
+        evidence: 'Source-to-sink correlation pending',
+        active: [0, 1, 2, 3]
+      }
+    ];
+
+    const buttons = [...exhibit.querySelectorAll('[data-stage]')];
+    const nodes = [...exhibit.querySelectorAll('[data-flow-node]')];
+    const lines = [...exhibit.querySelectorAll('[data-flow-line]')];
+    const number = exhibit.querySelector('#exhibit-stage-number');
+    const label = exhibit.querySelector('#exhibit-stage-label');
+    const title = exhibit.querySelector('#exhibit-stage-title');
+    const description = exhibit.querySelector('#exhibit-stage-description');
+    const evidence = exhibit.querySelector('#exhibit-stage-evidence');
+    const replay = exhibit.querySelector('#exhibit-replay');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let replayTimers = [];
+
+    function stopReplay() {
+      replayTimers.forEach(window.clearTimeout);
+      replayTimers = [];
+      replay.disabled = false;
+    }
+
+    function showStage(index) {
+      current = index;
+      const stage = stages[index];
+
+      number.innerHTML = `${String(index + 1).padStart(2, '0')} <span>/ 04</span>`;
+      label.textContent = stage.label;
+      title.textContent = stage.title;
+      description.textContent = stage.description;
+      evidence.textContent = stage.evidence;
+
+      buttons.forEach((button, i) => {
+        const active = i === index;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+
+      nodes.forEach((node, i) => {
+        node.classList.toggle('is-reached', stage.active.includes(i));
+        node.classList.toggle('is-current', i === index);
+      });
+
+      lines.forEach((line, i) => {
+        line.classList.toggle('is-reached', stage.active.includes(i) && stage.active.includes(i + 1));
+      });
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        stopReplay();
+        showStage(Number(button.dataset.stage));
+      });
+    });
+
+    replay.addEventListener('click', () => {
+      stopReplay();
+      replay.disabled = true;
+      showStage(0);
+
+      if (reducedMotion.matches) {
+        showStage(1);
+        showStage(2);
+        showStage(3);
+        replay.disabled = false;
+        return;
+      }
+
+      [1, 2, 3].forEach((stage, index) => {
+        replayTimers.push(window.setTimeout(() => {
+          showStage(stage);
+          if (index === 2) replay.disabled = false;
+        }, (index + 1) * 1500));
+      });
+    });
+
+    showStage(0);
+  }
+</script>
+
+      <section class="section research-section writing-journal" id="research">
+        <div class="container">
+          <div class="section-index">
+            <span>~/research</span><span class="index-line"></span>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Writing / Field Notes / Analysis</p>
+              <h2>Notes from the investigation<span>.</span></h2>
+            </div>
+            <p class="section-copy">
+              Technical writing and research documenting security observations,
+              investigations and the process of understanding how digital
+              systems behave.
+            </p>
+          </div>
+
+          <article class="writing-feature">
+            <div class="writing-feature-meta">
+              <span>01 / APPLICATION SECURITY</span>
+              <span class="writing-status"><i></i> ONGOING INVESTIGATION</span>
+            </div>
+
+            <div class="writing-feature-content">
+              <div class="writing-feature-index" aria-hidden="true">
+                <span>FIELD</span>
+                <strong>NOTE</strong>
+                <span>001</span>
+              </div>
+
+              <div class="writing-feature-main">
+                <p class="writing-category">APPLICATION SECURITY / CLIENT-SIDE RENDERING</p>
+                <h3>Tracing a client-side rendering path.</h3>
+                <p class="writing-description">
+                  An ongoing examination of an application's use of innerHTML,
+                  observed browser-side behaviour and the investigation required
+                  to establish the relationship between the rendering path
+                  and execution.
+                </p>
+
+                <a class="writing-read-link" href="/research/medmart-xss">
+                  Read the investigation <span>↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="writing-feature-footer">
+              <span>IAMRIDWANSEC / RESEARCH LOG</span>
+              <span>DOCUMENTATION IN PROGRESS</span>
+            </div>
+          </article>
+
+          <div class="writing-entries">
+
+            <article class="writing-entry">
+              <div class="writing-entry-number">02</div>
+              <div class="writing-entry-content">
+                <p class="writing-category">WEB APPLICATION SECURITY / LAB NOTES</p>
+                <h3>Understanding web vulnerabilities through DVWA.</h3>
+                <p>
+                  A hands-on security lab documenting vulnerability testing,
+                  exploitation techniques, source-code analysis and defensive
+                  concepts using Damn Vulnerable Web Application.
+                </p>
+                <a href="https://github.com/iamridwansec/DVWA-Web-Security-Lab"
+                   target="_blank" rel="noopener noreferrer">
+                  Explore the lab documentation <span>↗</span>
+                </a>
+              </div>
+              <span class="writing-entry-type">PRACTICAL LAB</span>
+            </article>
+
+            <article class="writing-entry">
+              <div class="writing-entry-number">03</div>
+              <div class="writing-entry-content">
+                <p class="writing-category">OWASP / COLLABORATIVE SECURITY RESEARCH</p>
+                <h3>Learning through OWASP Juice Shop.</h3>
+                <p>
+                  Collaborative learning and documentation exploring
+                  web-application vulnerability classes, security challenges
+                  and practical application-security concepts.
+                </p>
+                <a href="https://github.com/iamridwansec/owasp-juice-shop"
+                   target="_blank" rel="noopener noreferrer">
+                  Explore repository and contributions <span>↗</span>
+                </a>
+              </div>
+              <span class="writing-entry-type">COLLABORATIVE WORK</span>
+            </article>
+
+          </div>
+
+          <p class="writing-journal-note">
+            More research notes and technical write-ups will be published
+            as investigations develop and findings are validated.
+          </p>
+        </div>
+      </section>
+
+      <section class="section projects-section container" id="projects">
+  <div class="section-index">
+    <span>~/projects</span><span class="index-line"></span>
+  </div>
+  <div class="section-heading">
+    <div>
+      <p class="section-kicker">Engineering / Experimentation</p>
+      <h2>Ideas become systems.</h2>
+    </div>
+    <p class="section-copy">Independent projects shaped by experimentation, problem-solving and continuous development.</p>
+  </div>
+  <article class="project">
+    <div class="project-meta">
+      <span>~/projects/security-platform</span><span>PYTHON</span>
+    </div>
+    <div class="project-main">
+      <h3>Zyntra<span class="project-status">In development</span></h3>
+      <p>An independent hybrid security assessment and research intelligence platform designed to support authorised security work through structured reconnaissance, investigation, vulnerability validation, evidence management and reporting.</p>
+      <div class="project-actions">
+        <a href="/projects/zyntra">Explore project <span>↗</span></a>
+        <a href="https://github.com/iamridwansec/zyntra" target="_blank" rel="noopener noreferrer">GitHub repository <span>↗</span></a>
+      </div>
+    </div>
+  </article>
+  <article class="project">
+    <div class="project-meta">
+      <span>~/projects/linux</span><span>BASH</span>
+    </div>
+    <div class="project-main">
+      <h3>TimeQuote</h3>
+      <p>A Bash-powered Linux command-line utility for exploring, searching and managing time-themed quotes through a lightweight terminal workflow.</p>
+      <div class="project-actions">
+        <a href="/projects/timequote">Explore project <span>↗</span></a>
+        <a href="https://github.com/iamridwansec/timequote" target="_blank" rel="noopener noreferrer">GitHub repository <span>↗</span></a>
+      </div>
+    </div>
+  </article>
+</section>
+
+      <section class="section journey-section" id="journey">
+        <div class="container">
+          <div class="section-index">
+            <span>~/journey</span><span class="index-line"></span>
+          </div>
+
+          <div class="section-content">
+            <p class="section-kicker">Learning / Development</p>
+            <h2>Still learning. Always investigating.</h2>
+            <p class="section-copy">
+              My journey into cybersecurity has been driven by curiosity,
+              self-directed learning and practical exploration. From studying
+              how systems work to investigating how they can fail, each
+              experience deepens my understanding of security.
+            </p>
+
+            <div class="journey-timeline">
+              <article class="journey-item">
+                <div>
+                  <h3>Discovering cybersecurity</h3>
+                  <p>Curiosity about how systems work, where weaknesses exist and how technology can be secured.</p>
+                </div>
+              </article>
+
+              <article class="journey-item">
+                <div>
+                  <h3>Self-directed learning</h3>
+                  <p>Independently exploring Linux, networking, Python, security fundamentals and ethical hacking.</p>
+                </div>
+              </article>
+
+              <article class="journey-item">
+                <div>
+                  <h3>Structured development</h3>
+                  <p>Building on that foundation through Boycode Africa and Cisco Networking Academy.</p>
+                </div>
+              </article>
+
+              <article class="journey-item">
+                <div>
+                  <h3>Learning through practice</h3>
+                  <p>Applying knowledge through Bandit, picoCTF, Kali Linux, practical labs and security assessments.</p>
+                </div>
+              </article>
+
+              <article class="journey-item">
+                <div>
+                  <h3>Building independently</h3>
+                  <p>Developing projects such as Zyntra and TimeQuote while exploring real-world security challenges.</p>
+                </div>
+              </article>
+
+              <article class="journey-item">
+                <div>
+                  <h3>Continuing the journey</h3>
+                  <p>Deepening my understanding of application security, network security and independent security research.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+    </main>
+
+    <SiteFooter />
+    <FloatingCV />
+
+
+
+  </body>
 </html>

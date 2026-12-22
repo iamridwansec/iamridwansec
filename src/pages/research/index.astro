@@ -1,0 +1,597 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Research — Ridwan Popoola | iamridwansec"
+  description="Security investigations, technical writing and research notes by Ridwan Popoola."
+>
+  <div class="research-page">
+    <section class="research-hero container">
+      <div class="page-index">
+        <span>~/research</span>
+        <span>INVESTIGATION / ANALYSIS / DOCUMENTATION</span>
+      </div>
+
+      <p class="eyebrow">THE RESEARCH SPACE</p>
+
+      <h1>
+        Look closer.<br />
+        <span>Question deeper.</span>
+      </h1>
+
+      <p class="hero-description">
+        A record of security investigations, technical exploration and
+        the process of understanding how systems behave beneath the surface.
+      </p>
+
+      <div class="hero-meta">
+        <span>APPLICATION SECURITY</span>
+        <span>NETWORK SECURITY</span>
+        <span>SECURITY RESEARCH</span>
+      </div>
+    </section>
+
+    <section class="featured-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-index">01 / FEATURED INVESTIGATION</span>
+          <span class="section-note">SELECTED RESEARCH</span>
+        </div>
+
+        <a class="featured-study" href="/research/medmart-xss">
+          <div class="study-topline">
+            <span>APPLICATION SECURITY</span>
+            <span>CASE STUDY / 001</span>
+          </div>
+
+          <div class="study-content">
+            <div class="study-copy">
+              <p class="study-kicker">INVESTIGATION</p>
+              <h2>Examining client-side execution in Medmart</h2>
+              <p>
+                An investigation into unexpected JavaScript execution observed
+                across application profile sessions, exploring the behaviour,
+                context and questions that emerge during client-side security analysis.
+              </p>
+
+              <span class="study-link">Explore investigation <span>↗</span></span>
+            </div>
+
+            <div class="study-visual" aria-hidden="true">
+              <div class="visual-grid"></div>
+              <div class="visual-label">CLIENT-SIDE ANALYSIS</div>
+              <div class="visual-code">
+                <span>01</span>
+                <span>OBSERVE</span>
+                <span class="visual-line"></span>
+                <span>02</span>
+                <span>INVESTIGATE</span>
+                <span class="visual-line"></span>
+                <span>03</span>
+                <span>VALIDATE</span>
+                <span class="visual-line"></span>
+              </div>
+              <div class="visual-coordinate">APP / SEC / 001</div>
+            </div>
+          </div>
+
+          <div class="study-footer">
+            <span>MEDMART XSS INVESTIGATION</span>
+            <span>READ CASE STUDY ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="research-areas container">
+      <div class="section-heading">
+        <span class="section-index">02 / RESEARCH AREAS</span>
+        <span class="section-note">AREAS OF EXPLORATION</span>
+      </div>
+
+      <div class="area-list">
+        <article class="area-item">
+          <span class="area-number">01</span>
+          <div>
+            <h3>Application Security</h3>
+            <p>
+              Exploring application behaviour, input handling, access control,
+              client-side execution and weaknesses that can emerge from design
+              and implementation decisions.
+            </p>
+          </div>
+          <span class="area-arrow">↗</span>
+        </article>
+
+        <article class="area-item">
+          <span class="area-number">02</span>
+          <div>
+            <h3>Network Security</h3>
+            <p>
+              Understanding network architecture, communication protocols,
+              traffic behaviour and the relationships between connected systems.
+            </p>
+          </div>
+          <span class="area-arrow">↗</span>
+        </article>
+
+        <article class="area-item">
+          <span class="area-number">03</span>
+          <div>
+            <h3>Security Assessment</h3>
+            <p>
+              Examining systems methodically, investigating potential weaknesses,
+              validating observations and documenting evidence within authorised
+              environments.
+            </p>
+          </div>
+          <span class="area-arrow">↗</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="research-notes">
+      <div class="container notes-inner">
+        <div class="section-heading">
+          <span class="section-index">03 / NOTES &amp; WRITING</span>
+          <span class="section-note">ONGOING EXPLORATION</span>
+        </div>
+
+        <div class="notes-content">
+          <h2>Understanding is a process, not a destination.</h2>
+          <p>
+            Not every investigation begins with a confirmed vulnerability.
+            Some begin with an observation, a technical question or something
+            that does not behave as expected.
+          </p>
+          <p>
+            This space will document technical findings, learning notes and
+            ideas developed through practical exploration.
+          </p>
+          <span class="notes-status">RESEARCH LOG / DEVELOPING</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="research-outro container">
+      <p class="eyebrow">BEYOND THE OBSERVATION</p>
+      <h2>
+        Every finding begins<br />
+        <span>with a better question.</span>
+      </h2>
+      <a href="/projects">Explore the projects <span>↗</span></a>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .research-page {
+    overflow: hidden;
+    background: #080b09;
+    color: #edf2ed;
+  }
+
+  .container {
+    width: min(1160px, calc(100% - 64px));
+    margin-inline: auto;
+  }
+
+  .research-hero {
+    padding-top: 145px;
+    padding-bottom: 110px;
+  }
+
+  .page-index,
+  .section-heading,
+  .study-topline,
+  .study-footer,
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: #829087;
+  }
+
+  .page-index {
+    padding-bottom: 72px;
+    border-bottom: 1px solid rgba(220, 240, 224, .13);
+    margin-bottom: 72px;
+  }
+
+  .eyebrow,
+  .study-kicker {
+    color: #8fcca4;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .16em;
+  }
+
+  .research-hero h1 {
+    margin: 26px 0 28px;
+    font-size: clamp(3.8rem, 9vw, 8.4rem);
+    line-height: .98;
+    letter-spacing: -.075em;
+    font-weight: 500;
+  }
+
+  .research-hero h1 span,
+  .research-outro h2 span {
+    color: #8fcca4;
+  }
+
+  .hero-description {
+    max-width: 590px;
+    color: #aab6ac;
+    font-size: clamp(16px, 1.7vw, 19px);
+    line-height: 1.8;
+  }
+
+  .hero-meta {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+    margin-top: 58px;
+  }
+
+  .featured-section,
+  .research-notes {
+    padding: 76px 0 90px;
+    border-top: 1px solid rgba(220, 240, 224, .13);
+    border-bottom: 1px solid rgba(220, 240, 224, .13);
+  }
+
+  .section-heading {
+    margin-bottom: 42px;
+  }
+
+  .section-index {
+    color: #8fcca4;
+  }
+
+  .featured-study {
+    display: block;
+    padding: 25px 28px 0;
+    border: 1px solid rgba(220, 240, 224, .15);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .3s ease, background .3s ease;
+  }
+
+  .featured-study:hover {
+    border-color: rgba(143, 204, 164, .55);
+    background: rgba(143, 204, 164, .025);
+  }
+
+  .study-topline,
+  .study-footer {
+    font-size: 9px;
+  }
+
+  .study-topline span:first-child {
+    color: #8fcca4;
+  }
+
+  .study-content {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 48px;
+    padding: 65px 0;
+  }
+
+  .study-copy {
+    max-width: 530px;
+  }
+
+  .study-kicker {
+    margin-bottom: 22px;
+  }
+
+  .study-copy h2 {
+    margin: 0 0 22px;
+    font-size: clamp(2.2rem, 4.2vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+    font-weight: 500;
+  }
+
+  .study-copy > p:not(.study-kicker) {
+    max-width: 490px;
+    color: #aab6ac;
+    line-height: 1.85;
+    font-size: 14px;
+  }
+
+  .study-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #8fcca4;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+  }
+
+  .study-link span,
+  .research-outro a span {
+    margin-left: 8px;
+  }
+
+  .study-visual {
+    position: relative;
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 35px;
+    overflow: hidden;
+    border: 1px solid rgba(143, 204, 164, .2);
+    background:
+      radial-gradient(ellipse at 70% 35%, rgba(80, 145, 103, .16), transparent 65%),
+      #0c120e;
+  }
+
+  .visual-grid {
+    position: absolute;
+    inset: 0;
+    opacity: .2;
+    background-image:
+      linear-gradient(rgba(143, 204, 164, .2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(143, 204, 164, .2) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  .visual-label,
+  .visual-coordinate,
+  .visual-code {
+    position: relative;
+    z-index: 1;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .12em;
+  }
+
+  .visual-label,
+  .visual-coordinate {
+    color: #8fcca4;
+  }
+
+  .visual-code {
+    display: grid;
+    grid-template-columns: 25px 1fr;
+    gap: 17px 12px;
+    max-width: 230px;
+    margin: 35px 0;
+    color: #c1cec3;
+  }
+
+  .visual-code span:nth-child(3n + 1) {
+    color: #708378;
+  }
+
+  .visual-line {
+    grid-column: 2;
+    height: 1px;
+    width: 100%;
+    background: rgba(143, 204, 164, .2);
+  }
+
+  .visual-coordinate {
+    align-self: flex-end;
+    font-size: 9px;
+    color: #71877a;
+  }
+
+  .study-footer {
+    min-height: 55px;
+    border-top: 1px solid rgba(220, 240, 224, .13);
+  }
+
+  .research-areas {
+    padding-top: 100px;
+    padding-bottom: 110px;
+  }
+
+  .area-list {
+    border-top: 1px solid rgba(220, 240, 224, .15);
+  }
+
+  .area-item {
+    display: grid;
+    grid-template-columns: 70px 1fr 30px;
+    gap: 25px;
+    align-items: start;
+    padding: 34px 0;
+    border-bottom: 1px solid rgba(220, 240, 224, .15);
+  }
+
+  .area-number,
+  .area-arrow {
+    color: #8fcca4;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+  }
+
+  .area-item h3 {
+    margin: 0 0 12px;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -.035em;
+  }
+
+  .area-item p {
+    max-width: 650px;
+    margin: 0;
+    color: #aab6ac;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .area-arrow {
+    justify-self: end;
+    font-size: 16px;
+  }
+
+  .notes-inner {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 60px;
+  }
+
+  .notes-inner .section-heading {
+    display: block;
+  }
+
+  .notes-inner .section-note {
+    display: block;
+    margin-top: 15px;
+  }
+
+  .notes-content {
+    max-width: 620px;
+  }
+
+  .notes-content h2 {
+    margin: 0 0 25px;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -.05em;
+    font-weight: 500;
+  }
+
+  .notes-content p {
+    color: #aab6ac;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .notes-status {
+    display: inline-block;
+    margin-top: 25px;
+    color: #8fcca4;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .13em;
+  }
+
+  .research-outro {
+    padding-top: 110px;
+    padding-bottom: 130px;
+  }
+
+  .research-outro h2 {
+    margin: 25px 0 32px;
+    font-size: clamp(2.8rem, 6.5vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -.065em;
+    font-weight: 500;
+  }
+
+  .research-outro a {
+    color: #8fcca4;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-decoration: none;
+  }
+
+  @media (max-width: 760px) {
+    .container {
+      width: min(100% - 40px, 600px);
+    }
+
+    .research-hero {
+      padding-top: 115px;
+      padding-bottom: 80px;
+    }
+
+    .page-index {
+      padding-bottom: 45px;
+      margin-bottom: 55px;
+      font-size: 8px;
+    }
+
+    .page-index span:last-child,
+    .section-note {
+      display: none;
+    }
+
+    .research-hero h1 {
+      font-size: clamp(3.5rem, 13vw, 6rem);
+    }
+
+    .hero-meta {
+      margin-top: 40px;
+      gap: 12px 18px;
+      font-size: 8px;
+    }
+
+    .featured-section,
+    .research-notes {
+      padding: 60px 0;
+    }
+
+    .study-content {
+      grid-template-columns: 1fr;
+      gap: 38px;
+      padding: 48px 0;
+    }
+
+    .study-visual {
+      min-height: 260px;
+    }
+
+    .featured-study {
+      padding-inline: 18px;
+    }
+
+    .study-footer {
+      font-size: 8px;
+    }
+
+    .research-areas {
+      padding-top: 75px;
+      padding-bottom: 80px;
+    }
+
+    .area-item {
+      grid-template-columns: 35px 1fr 18px;
+      gap: 12px;
+      padding: 28px 0;
+    }
+
+    .notes-inner {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .research-outro {
+      padding-top: 80px;
+      padding-bottom: 95px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .container {
+      width: calc(100% - 32px);
+    }
+
+    .study-topline,
+    .study-footer {
+      font-size: 7px;
+      letter-spacing: .06em;
+    }
+
+    .area-item p {
+      font-size: 13px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .featured-study {
+      transition: none;
+    }
+  }
+</style>

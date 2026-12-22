@@ -1,0 +1,106 @@
+<a
+  class="floating-cv"
+  href="/ridwan-popoola-cv.pdf"
+  download="Ridwan_Popoola_CV.pdf"
+  aria-label="Download Ridwan Popoola's CV as a PDF"
+>
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+
+  <span>Download CV</span>
+  <span class="cv-indicator" aria-hidden="true"></span>
+</a>
+
+<style>
+  .floating-cv {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 120;
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    min-height: 48px;
+    padding: 0 1.1rem;
+    border: 1px solid rgba(131,185,154,.35);
+    border-radius: 3px;
+    background: rgba(11,17,13,.88);
+    color: #e8eee9;
+    font-family: var(--mono, monospace);
+    font-size: .68rem;
+    font-weight: 500;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.22);
+    transition:
+      transform .25s ease,
+      border-color .25s ease,
+      background .25s ease,
+      box-shadow .25s ease;
+  }
+
+  .floating-cv svg {
+    width: 17px;
+    height: 17px;
+    color: var(--accent, #83b99a);
+    transition: transform .25s ease;
+  }
+
+  .floating-cv:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent, #83b99a);
+    background: rgba(17,29,21,.96);
+    box-shadow: 0 12px 35px rgba(0,0,0,.32);
+  }
+
+  .floating-cv:hover svg {
+    transform: translateY(2px);
+  }
+
+  .floating-cv:focus-visible {
+    outline: 2px solid var(--accent, #83b99a);
+    outline-offset: 4px;
+  }
+
+  .cv-indicator {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent, #83b99a);
+    box-shadow: 0 0 9px rgba(131,185,154,.65);
+  }
+
+  @media (max-width: 480px) {
+    .floating-cv {
+      right: 1rem;
+      bottom: 1rem;
+      min-height: 44px;
+      padding-inline: .9rem;
+      font-size: .62rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-cv,
+    .floating-cv svg {
+      transition: none;
+    }
+
+    .floating-cv:hover {
+      transform: none;
+    }
+  }
+</style>

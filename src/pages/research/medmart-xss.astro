@@ -1,0 +1,686 @@
+---
+import '../../styles/global.css';
+import SiteFooter from '../../components/SiteFooter.astro';
+import FloatingCV from '../../components/FloatingCV.astro';
+
+const observations = [
+  {
+    number: '01',
+    title: 'JavaScript sink identified',
+    description: 'Browser developer tools revealed the use of innerHTML during the investigation. This provided an initial lead for examining how application content was rendered.'
+  },
+  {
+    number: '02',
+    title: 'HTML injection tested',
+    description: 'HTML injection testing demonstrated that supplied markup was implemented in the application output, prompting further investigation into the rendering behaviour.'
+  },
+  {
+    number: '03',
+    title: 'XSS investigation',
+    description: 'The observed rendering behaviour led to further cross-site scripting testing and investigation of browser-side JavaScript execution.'
+  },
+  {
+    number: '04',
+    title: 'Execution observed',
+    description: 'JavaScript execution was observed during testing in Owner and Cashier profile sessions.'
+  }
+];
+
+const remediation = [
+  'Identify the complete input source and DOM rendering path.',
+  'Avoid assigning untrusted input to innerHTML.',
+  'Prefer textContent and safe DOM construction APIs when rendering text.',
+  'If HTML rendering is necessary, apply an appropriate, maintained HTML sanitization process.',
+  'Review other rendering paths for similar unsafe handling.',
+  'Use Content Security Policy as an additional defensive layer, not as a replacement for safe DOM handling.',
+  'Add regression tests for user-controlled content and DOM rendering.'
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b09" />
+    <meta name="description" content="An ongoing application security investigation documenting observed JavaScript execution and cross-site scripting behaviour in the Medmart web application." />
+    <title>Medmart XSS Investigation — iamridwansec</title>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="navigation container" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <span class="brand-mark">i.</span>
+          <span>iamridwansec</span>
+        </a>
+        <div class="nav-links">
+          <a href="/#about">About</a>
+          <a href="/#research">Research</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#journey">Journey</a>
+          <a href="/#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="case-study">
+      <section class="case-hero">
+        <div class="container">
+          <a class="back-link" href="/#research">← Back to research</a>
+
+          <div class="case-kicker">
+            <span>APPLICATION SECURITY</span>
+            <span class="kicker-line"></span>
+            <span>RESEARCH / 001</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-dot"></span>
+            <span>ONGOING RESEARCH</span>
+          </div>
+
+          <h1>Investigating<br /><span>Cross-Site Scripting.</span></h1>
+
+          <p class="case-intro">
+            An application security investigation into browser-side content
+            rendering, HTML injection behaviour and observed JavaScript execution
+            in the Medmart web application.
+          </p>
+
+          <div class="case-meta">
+            <div>
+              <span class="meta-label">TARGET</span>
+              <span>Medmart Web Application</span>
+            </div>
+            <div>
+              <span class="meta-label">RESEARCH AREA</span>
+              <span>Cross-Site Scripting</span>
+            </div>
+            <div>
+              <span class="meta-label">STATUS</span>
+              <span>Investigation in progress</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-body container">
+        <aside class="case-sidebar">
+          <span class="sidebar-label">CASE FILE</span>
+          <span class="sidebar-number">001</span>
+          <span class="sidebar-divider"></span>
+          <span class="sidebar-category">WEB APPLICATION</span>
+          <span class="sidebar-category">CLIENT-SIDE SECURITY</span>
+          <span class="sidebar-category">AUTHORIZED TESTING</span>
+        </aside>
+
+        <div class="case-content">
+          <section class="case-section">
+            <p class="section-kicker">01 / OVERVIEW</p>
+            <h2>Following the behaviour of the browser.</h2>
+            <p>
+              This investigation began with an observation in the browser's
+              developer tools: the application was using the JavaScript
+              <code>innerHTML</code> property.
+            </p>
+            <p>
+              That observation raised a question about how application input
+              was being handled before it reached the page. Rather than
+              treating the presence of the property as proof of a vulnerability,
+              I investigated the rendering behaviour through controlled testing.
+            </p>
+            <p>
+              HTML injection testing showed that supplied markup was being
+              implemented in the application output. This became the starting
+              point for a deeper cross-site scripting investigation.
+            </p>
+          </section>
+
+          <section class="case-section">
+            <p class="section-kicker">02 / DISCOVERY PROCESS</p>
+            <h2>From an observation to an investigation.</h2>
+
+            <div class="observation-list">
+              {observations.map((item) => (
+                <article class="observation">
+                  <span class="observation-number">{item.number}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section class="case-section">
+            <p class="section-kicker">03 / TECHNICAL ANALYSIS</p>
+            <h2>Understanding the rendering risk.</h2>
+            <div class="technical-note">
+              <span class="note-label">OBSERVED JAVASCRIPT PROPERTY</span>
+              <code>element.innerHTML</code>
+              <p>
+                The innerHTML property parses assigned content as HTML and
+                replaces an element's descendants. When untrusted input reaches
+                this sink without suitable handling, it can introduce
+                cross-site scripting risk.
+              </p>
+            </div>
+            <p>
+              During this investigation, HTML injection behaviour was observed
+              and JavaScript execution was subsequently demonstrated in the
+              application.
+            </p>
+            <p>
+              The complete source-to-sink path has not yet been documented.
+              Therefore, the specific DOM-based classification remains under
+              technical validation.
+            </p>
+          </section>
+
+          <section class="case-section">
+            <p class="section-kicker">04 / VALIDATION</p>
+            <h2>What testing established.</h2>
+            <div class="validation-grid">
+              <article>
+                <span class="validation-mark">✓</span>
+                <h3>Observed</h3>
+                <p>Use of the innerHTML property during application inspection.</p>
+              </article>
+              <article>
+                <span class="validation-mark">✓</span>
+                <h3>Observed</h3>
+                <p>Supplied HTML markup appearing in application output.</p>
+              </article>
+              <article>
+                <span class="validation-mark">✓</span>
+                <h3>Observed</h3>
+                <p>Browser-side JavaScript execution during testing in Owner and Cashier profile sessions.</p>
+              </article>
+              <article class="pending">
+                <span class="validation-mark">↻</span>
+                <h3>Pending validation</h3>
+                <p>Complete input source, execution path and DOM sink correlation.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="case-section">
+            <p class="section-kicker">05 / POTENTIAL IMPACT</p>
+            <h2>Why this behaviour matters.</h2>
+            <p>
+              If an attacker can control content that is interpreted as
+              executable markup in another user's browser, the consequences
+              may extend beyond the affected page.
+            </p>
+            <ul class="impact-list">
+              <li>Manipulation of application content and user interface.</li>
+              <li>Deceptive content that could be used in phishing scenarios.</li>
+              <li>Exposure of information accessible within the affected browser session, depending on application protections.</li>
+              <li>Potential abuse of the privileges available to the affected user session.</li>
+            </ul>
+            <p class="qualification">
+              These are potential consequences of exploitable XSS. They are not
+              claims that account compromise, data theft or unauthorized
+              actions were demonstrated during this investigation.
+            </p>
+          </section>
+
+          <section class="case-section">
+            <p class="section-kicker">06 / RECOMMENDATIONS</p>
+            <h2>Reducing the risk.</h2>
+            <div class="recommendations">
+              {remediation.map((item, index) => (
+                <div class="recommendation">
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <p>{item}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section class="case-section">
+            <p class="section-kicker">07 / EVIDENCE & PROGRESS</p>
+            <h2>The investigation continues.</h2>
+            <p>
+              Evidence collection and technical documentation are still in
+              progress. Supporting material will be added as it is reviewed
+              and safely prepared for publication.
+            </p>
+            <div class="evidence-status">
+              <div>
+                <span class="evidence-indicator"></span>
+                <div>
+                  <h3>Evidence archive</h3>
+                  <p>Repository and supporting evidence documentation to be added.</p>
+                </div>
+                <span class="evidence-tag">PENDING</span>
+              </div>
+              <div>
+                <span class="evidence-indicator"></span>
+                <div>
+                  <h3>Source-to-sink validation</h3>
+                  <p>Further technical tracing and documentation required.</p>
+                </div>
+                <span class="evidence-tag">ONGOING</span>
+              </div>
+            </div>
+            <p class="disclosure">
+              Sensitive application data, session credentials, personal
+              information and confidential request details will not be
+              published in the evidence archive.
+            </p>
+          </section>
+
+          <section class="case-conclusion">
+            <span class="section-kicker">CURRENT RESEARCH POSITION</span>
+            <h2>Evidence first. Conclusions follow.</h2>
+            <p>
+              JavaScript execution has been observed during testing. The
+              investigation remains active, with further technical validation
+              and evidence documentation underway.
+            </p>
+            <span class="conclusion-status">● INVESTIGATION ONGOING</span>
+          </section>
+
+          <a class="back-link bottom-link" href="/#research">← Return to research</a>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter />
+    <FloatingCV />
+  </body>
+</html>
+
+<style>
+  .case-study {
+    --case-accent: #83b99a;
+    --case-muted: #a0aaa2;
+    --case-border: rgba(220,240,224,.12);
+  }
+
+  .case-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 3rem 0 5.5rem;
+    border-bottom: 1px solid var(--case-border);
+    background:
+      radial-gradient(ellipse at 78% 35%, rgba(131,185,154,.09), transparent 42%),
+      #0a100c;
+  }
+
+  .back-link {
+    display: inline-block;
+    color: var(--case-muted);
+    font-size: .78rem;
+    transition: color .2s ease;
+  }
+
+  .back-link:hover { color: var(--case-accent); }
+
+  .case-kicker {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin-top: 5.5rem;
+    color: var(--case-accent);
+    font-family: var(--mono);
+    font-size: .63rem;
+    letter-spacing: .1em;
+  }
+
+  .kicker-line {
+    width: 32px;
+    height: 1px;
+    background: var(--case-accent);
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin-top: 2.2rem;
+    color: #c7b77b;
+    font-family: var(--mono);
+    font-size: .65rem;
+    letter-spacing: .08em;
+  }
+
+  .status-dot, .evidence-indicator {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #c7b77b;
+    box-shadow: 0 0 12px rgba(199,183,123,.4);
+  }
+
+  .case-hero h1 {
+    margin: 1.5rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(3.3rem, 8vw, 7rem);
+    font-weight: 500;
+    line-height: .99;
+    letter-spacing: -.075em;
+  }
+
+  .case-hero h1 span { color: var(--case-accent); }
+
+  .case-intro {
+    max-width: 650px;
+    margin: 2rem 0 0;
+    color: var(--case-muted);
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .case-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: 850px;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--case-border);
+  }
+
+  .case-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    font-size: .8rem;
+  }
+
+  .meta-label, .sidebar-label, .sidebar-category, .note-label {
+    color: var(--case-muted);
+    font-family: var(--mono);
+    font-size: .6rem;
+    letter-spacing: .09em;
+  }
+
+  .case-body {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 4rem;
+    padding-top: 6rem;
+    padding-bottom: 7rem;
+  }
+
+  .case-sidebar {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .sidebar-number {
+    color: var(--case-accent);
+    font-family: var(--display);
+    font-size: 4rem;
+    letter-spacing: -.08em;
+  }
+
+  .sidebar-divider {
+    width: 35px;
+    height: 1px;
+    margin: .4rem 0;
+    background: var(--case-border);
+  }
+
+  .case-content { min-width: 0; }
+
+  .case-section {
+    padding: 0 0 4.5rem;
+    margin-bottom: 4.5rem;
+    border-bottom: 1px solid var(--case-border);
+  }
+
+  .section-kicker {
+    margin: 0 0 1.5rem;
+    color: var(--case-accent);
+    font-family: var(--mono);
+    font-size: .64rem;
+    letter-spacing: .09em;
+  }
+
+  .case-section h2, .case-conclusion h2 {
+    max-width: 700px;
+    margin: 0 0 1.5rem;
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.055em;
+  }
+
+  .case-section > p:not(.section-kicker),
+  .case-conclusion > p {
+    max-width: 720px;
+    color: var(--case-muted);
+    font-size: .91rem;
+    line-height: 1.95;
+  }
+
+  .case-section code, .technical-note code {
+    color: var(--case-accent);
+    font-family: var(--mono);
+  }
+
+  .observation-list {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--case-border);
+  }
+
+  .observation {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr);
+    gap: 1.3rem;
+    padding: 1.7rem 0;
+    border-bottom: 1px solid var(--case-border);
+  }
+
+  .observation-number {
+    color: var(--case-accent);
+    font-family: var(--mono);
+    font-size: .7rem;
+  }
+
+  .observation h3, .validation-grid h3 {
+    margin: 0 0 .6rem;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+
+  .observation p, .validation-grid p {
+    max-width: 620px;
+    margin: 0;
+    color: var(--case-muted);
+    font-size: .84rem;
+    line-height: 1.85;
+  }
+
+  .technical-note {
+    margin: 2rem 0;
+    padding: 1.7rem;
+    border: 1px solid var(--case-border);
+    background: rgba(131,185,154,.035);
+  }
+
+  .technical-note code {
+    display: block;
+    margin: 1rem 0;
+    font-size: 1.25rem;
+  }
+
+  .technical-note p {
+    margin: 0;
+    color: var(--case-muted);
+    font-size: .84rem;
+    line-height: 1.85;
+  }
+
+  .validation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2.3rem;
+    border-top: 1px solid var(--case-border);
+    border-left: 1px solid var(--case-border);
+  }
+
+  .validation-grid article {
+    min-height: 175px;
+    padding: 1.5rem;
+    border-right: 1px solid var(--case-border);
+    border-bottom: 1px solid var(--case-border);
+  }
+
+  .validation-mark {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--case-accent);
+    font-family: var(--mono);
+  }
+
+  .validation-grid .pending .validation-mark { color: #c7b77b; }
+
+  .impact-list {
+    display: grid;
+    gap: .9rem;
+    padding-left: 1.2rem;
+    color: var(--case-muted);
+    font-size: .88rem;
+    line-height: 1.8;
+  }
+
+  .qualification, .disclosure {
+    padding-left: 1rem;
+    border-left: 2px solid rgba(199,183,123,.6);
+    font-size: .8rem !important;
+  }
+
+  .recommendations {
+    margin-top: 2rem;
+    border-top: 1px solid var(--case-border);
+  }
+
+  .recommendation {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 1rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--case-border);
+  }
+
+  .recommendation span {
+    color: var(--case-accent);
+    font-family: var(--mono);
+    font-size: .68rem;
+  }
+
+  .recommendation p {
+    margin: 0;
+    color: var(--case-muted);
+    font-size: .86rem;
+    line-height: 1.8;
+  }
+
+  .evidence-status {
+    margin: 2rem 0;
+    border-top: 1px solid var(--case-border);
+  }
+
+  .evidence-status > div {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 1rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--case-border);
+  }
+
+  .evidence-indicator { margin-top: .45rem; background: #c7b77b; }
+
+  .evidence-status h3 {
+    margin: 0 0 .4rem;
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .evidence-status p {
+    margin: 0;
+    color: var(--case-muted);
+    font-size: .8rem;
+    line-height: 1.7;
+  }
+
+  .evidence-tag {
+    color: #c7b77b;
+    font-family: var(--mono);
+    font-size: .58rem;
+    letter-spacing: .06em;
+  }
+
+  .case-conclusion {
+    padding: 2.2rem;
+    border: 1px solid var(--case-border);
+    background:
+      radial-gradient(ellipse at 85% 20%, rgba(131,185,154,.08), transparent 55%),
+      rgba(255,255,255,.012);
+  }
+
+  .case-conclusion h2 { margin-top: 1.3rem; }
+
+  .conclusion-status {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: #c7b77b;
+    font-family: var(--mono);
+    font-size: .65rem;
+    letter-spacing: .07em;
+  }
+
+  .bottom-link { margin-top: 3rem; }
+
+  @media (max-width: 760px) {
+    .case-body {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding-top: 4rem;
+    }
+
+    .case-sidebar {
+      position: static;
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .sidebar-number { font-size: 2rem; }
+    .sidebar-divider { display: none; }
+    .sidebar-category { display: none; }
+
+    .case-meta { gap: 1rem; }
+  }
+
+  @media (max-width: 520px) {
+    .case-hero { padding: 2rem 0 4rem; }
+    .case-kicker { margin-top: 4rem; font-size: .54rem; }
+    .case-hero h1 { font-size: clamp(2.8rem, 12vw, 4rem); }
+    .case-intro { font-size: .9rem; }
+    .case-meta { grid-template-columns: 1fr; gap: 1.2rem; }
+    .case-body { padding-bottom: 5rem; }
+    .case-section { padding-bottom: 3rem; margin-bottom: 3rem; }
+    .observation { grid-template-columns: 35px 1fr; gap: .8rem; }
+    .validation-grid { grid-template-columns: 1fr; }
+    .validation-grid article { min-height: auto; }
+    .case-conclusion { padding: 1.4rem; }
+    .evidence-status > div { grid-template-columns: 10px minmax(0, 1fr); }
+    .evidence-tag { grid-column: 2; }
+  }
+</style>

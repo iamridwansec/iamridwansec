@@ -1,0 +1,155 @@
+---
+interface Props {
+  returnHref?: string;
+  returnLabel?: string;
+  variant?: 'default' | 'time' | 'project';
+}
+
+const {
+  returnHref,
+  returnLabel = 'Return to portfolio ↑',
+  variant = 'default'
+} = Astro.props;
+---
+
+<footer class={`closing-footer container ${variant}`}>
+  <div class="footer-main">
+    <span class="footer-kicker">A NOTE ON THIS SPACE</span>
+
+    <h2>Look beyond what is seen. Question what is assumed.</h2>
+
+    <p class="footer-description">
+      An independent space for security exploration, research and understanding.
+    </p>
+  </div>
+
+  <div class="footer-bottom">
+    <a class="footer-brand" href="/">iamridwansec</a>
+
+    <span class="footer-credit">
+      Ridwan Popoola <span aria-hidden="true">·</span>
+      © {new Date().getFullYear()}
+    </span>
+
+    {returnHref && (
+      <a class="footer-return" href={returnHref}>
+        {returnLabel}
+      </a>
+    )}
+  </div>
+
+  <p class="footer-privacy">
+    Privacy: No analytics, advertising trackers or visitor accounts.
+    This site does not ask visitors to submit personal information.
+  </p>
+</footer>
+
+<style>
+  .closing-footer {
+    display: block;
+    min-height: 0;
+    padding-top: 3.5rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid var(--border, rgba(255,255,255,.1));
+  }
+
+  .footer-main {
+    padding-bottom: 2.5rem;
+  }
+
+  .footer-kicker {
+    color: var(--accent, #83b99a);
+    font-family: var(--mono, monospace);
+    font-size: .62rem;
+    letter-spacing: .14em;
+  }
+
+  .footer-main h2 {
+    max-width: 720px;
+    margin: 1.1rem 0 .75rem;
+    color: var(--text, #e8eee9);
+    font-size: clamp(1.4rem, 3vw, 2.3rem);
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: 1.2;
+  }
+
+  .footer-description {
+    max-width: 600px;
+    margin: 0;
+    color: var(--muted, #a0aaa2);
+    font-size: .82rem;
+    line-height: 1.7;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border, rgba(255,255,255,.1));
+    color: var(--subtle, #777f78);
+    font-size: .7rem;
+  }
+
+  .footer-brand {
+    color: var(--text, #e8eee9);
+    font-weight: 700;
+    letter-spacing: .02em;
+    text-decoration: none;
+  }
+
+  .footer-credit {
+    color: var(--subtle, #777f78);
+  }
+
+  .footer-return {
+    color: var(--subtle, #777f78);
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+
+  .footer-return:hover {
+    color: var(--accent, #83b99a);
+  }
+
+  .footer-privacy {
+    margin: 1rem 0 0;
+    color: var(--subtle, #777f78);
+    font-size: .65rem;
+    line-height: 1.7;
+  }
+
+  .closing-footer.time {
+    border-color: rgba(218,205,165,.13);
+  }
+
+  .time .footer-kicker {
+    color: #c3ae72;
+  }
+
+  .time .footer-return:hover {
+    color: #c3ae72;
+  }
+
+  @media (max-width: 760px) {
+    .closing-footer {
+      padding-top: 2.5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .footer-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: .8rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-return {
+      transition: none;
+    }
+  }
+</style>
