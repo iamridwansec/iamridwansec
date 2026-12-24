@@ -3129,3 +3129,17 @@ html {
 }
 
 /* ===== END CONSISTENT LINK ARROWS ===== */
+
+
+/* Preserve direction and colour of SVG back arrows */
+.link-arrow-left {
+  transform: none;
+}
+
+.back-link .link-arrow {
+  color: inherit;
+}
+
+.category-symbol .link-arrow {
+  color: inherit;
+}
